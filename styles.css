@@ -1370,12 +1370,46 @@ html, body {
   70% { transform: scale(1.07) translateY(-3px) rotate(-0.4deg); }
 }
 
+@keyframes dhanbatiBlessing {
+  0%, 100% {
+    transform: scale(1.035) translate3d(0, 0, 0) rotate(0deg);
+    filter: saturate(1.1) brightness(1.02);
+  }
+  33% {
+    transform: scale(1.072) translate3d(0, -4px, 0) rotate(-0.55deg);
+    filter: saturate(1.22) brightness(1.07);
+  }
+  66% {
+    transform: scale(1.062) translate3d(0, -1px, 0) rotate(0.55deg);
+    filter: saturate(1.18) brightness(1.05);
+  }
+}
+
+@keyframes auraGlowPulse {
+  0%, 100% { opacity: 0.52; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes memoryBtnPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(138, 75, 33, 0.28), 0 0 0 0 rgba(214, 152, 54, 0.45); }
+  50% { box-shadow: 0 6px 18px rgba(138, 75, 33, 0.34), 0 0 0 8px rgba(214, 152, 54, 0); }
+}
+
+.sheet.anim-memory .sheet-art {
+  animation: dhanbatiBlessing 3.4s ease-in-out infinite;
+  transform-origin: center 45%;
+}
+
 .sheet.anim-sway .sheet-art {
   animation: gentleSway 2.2s ease-in-out infinite;
 }
 
 .sheet.anim-giggle .sheet-art {
   animation: happyGiggle 1.25s ease-in-out infinite;
+}
+
+.sheet.is-playing-memory .memory-btn.is-active {
+  animation: memoryBtnPulse 1.8s ease-out infinite;
 }
 
 /* Subtle pulsing aura on active celebration */
@@ -1385,12 +1419,16 @@ html, body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.45s ease;
-  z-index: 1;
+  z-index: 2;
 }
 
 .sheet.is-playing-memory .sheet-aura {
   opacity: 1;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 224, 178, 0.35) 0%, transparent 62%);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 224, 150, 0.42) 0%, rgba(255, 194, 92, 0.18) 38%, transparent 66%),
+    radial-gradient(circle at 18% 24%, rgba(255, 198, 86, 0.32) 0%, transparent 28%),
+    radial-gradient(circle at 82% 24%, rgba(255, 198, 86, 0.32) 0%, transparent 28%);
+  animation: auraGlowPulse 2.4s ease-in-out infinite;
 }
 
 /* --- CALENDAR SUMMARY PAGE (JANUARY 2027) --- */
@@ -1701,19 +1739,24 @@ html, body {
   margin-top: 2px;
 }
 
-/* FX Particles Layer */
+/* FX Particles Layer (lives directly inside .deck-viewport outside preserve-3d so particles ALWAYS render on top on iOS Safari!) */
 .fx-layer {
   position: absolute;
-  inset: -20px;
+  left: 50%;
+  top: 50%;
+  width: min(440px, 100%);
+  height: min(530px, 100%);
+  transform: translate(-50%, -50%) translateZ(0);
   pointer-events: none;
-  overflow: hidden;
-  z-index: 45;
+  overflow: visible;
+  z-index: 90;
 }
 
 .fx-particle {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  box-shadow: 0 2px 8px rgba(180, 96, 18, 0.28);
   animation: particleFloat var(--dur, 2.2s) ease-out forwards;
 }
 
@@ -1721,17 +1764,24 @@ html, body {
   border-radius: 65% 25% 65% 25%;
 }
 
+.fx-particle.is-spark {
+  box-shadow: 0 0 10px rgba(255, 200, 72, 0.9), 0 0 4px #fff7cc;
+}
+
 @keyframes particleFloat {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
   }
-  18% {
-    opacity: 0.95;
+  16% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.92;
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--dx, 0px), var(--dy, -120px), 0) scale(var(--sc, 1.1)) rotate(var(--rot, 240deg));
+    transform: translate3d(var(--dx, 0px), var(--dy, -140px), 0) scale(var(--sc, 1.15)) rotate(var(--rot, 240deg));
   }
 }
 

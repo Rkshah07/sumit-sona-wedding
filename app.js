@@ -1293,22 +1293,22 @@
 
     for (let i = 0; i < count; i++) {
       const p = document.createElement('span');
-      const isPetal = type === 'wedding' || type === 'haldi' || type === 'mehndi' || Math.random() > 0.4;
-      p.className = 'fx-particle' + (isPetal ? ' is-petal' : '');
-      const size = 6 + Math.random() * 9;
+      const isPetal = type === 'wedding' || type === 'haldi' || type === 'mehndi' || (type === 'dhanbati' ? Math.random() > 0.42 : Math.random() > 0.4);
+      p.className = 'fx-particle' + (isPetal ? ' is-petal' : ' is-spark');
+      const size = (type === 'dhanbati' ? 7 : 6) + Math.random() * (type === 'dhanbati' ? 10 : 9);
       p.style.width = `${size}px`;
       p.style.height = `${isPetal ? size * 1.45 : size}px`;
       p.style.background = colors[Math.floor(Math.random() * colors.length)];
-      p.style.left = originX !== null ? `${originX + (Math.random() - 0.5) * 32}%` : `${15 + Math.random() * 70}%`;
-      p.style.top = originY !== null ? `${originY + (Math.random() - 0.5) * 24}%` : `${25 + Math.random() * 55}%`;
-      p.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
-      p.style.setProperty('--dy', `${type === 'wedding' ? (60 + Math.random() * 140) : (-70 - Math.random() * 130)}px`);
-      p.style.setProperty('--sc', `${0.7 + Math.random() * 0.9}`);
+      p.style.left = originX !== null ? `${originX + (Math.random() - 0.5) * 40}%` : `${12 + Math.random() * 76}%`;
+      p.style.top = originY !== null ? `${originY + (Math.random() - 0.5) * 28}%` : `${26 + Math.random() * 48}%`;
+      p.style.setProperty('--dx', `${(Math.random() - 0.5) * 165}px`);
+      p.style.setProperty('--dy', `${type === 'wedding' ? (70 + Math.random() * 145) : (-85 - Math.random() * 140)}px`);
+      p.style.setProperty('--sc', `${0.75 + Math.random() * 0.95}`);
       p.style.setProperty('--rot', `${(Math.random() - 0.5) * 520}deg`);
-      p.style.setProperty('--dur', `${1.4 + Math.random() * 1.2}s`);
-      p.style.animationDelay = `${Math.random() * 0.25}s`;
+      p.style.setProperty('--dur', `${1.5 + Math.random() * 1.2}s`);
+      p.style.animationDelay = `${Math.random() * 0.22}s`;
       fxLayer.appendChild(p);
-      setTimeout(() => p.remove(), 2900);
+      setTimeout(() => p.remove(), 3000);
     }
   }
 
@@ -1316,7 +1316,7 @@
     Object.values(activeFxIntervals).forEach(clearInterval);
     activeFxIntervals = {};
     sheetsStage.querySelectorAll('.sheet').forEach(s => {
-      s.classList.remove('is-playing-memory', 'anim-sway', 'anim-giggle');
+      s.classList.remove('is-playing-memory', 'anim-memory', 'anim-sway', 'anim-giggle');
     });
     EVENTS.forEach(ev => {
       if (ev.actionType !== 'rub') {
@@ -1381,14 +1381,19 @@
 
     if (!isActive) {
       sheet.classList.add('is-playing-memory');
+      if (!ev.clip && ev.actionType === 'memory') sheet.classList.add('anim-memory');
       if (!ev.clip && ev.actionType === 'sway') sheet.classList.add('anim-sway');
       if (!ev.clip && ev.actionType === 'giggle') sheet.classList.add('anim-giggle');
       btn.textContent = 'Pause';
       btn.classList.add('is-active');
-      if (cap) cap.textContent = ev.id === 'wedding' ? 'Showering floral blessings…' : 'Celebrating together…';
+      if (cap) {
+        cap.textContent = ev.id === 'wedding'
+          ? 'Showering floral blessings…'
+          : (ev.id === 'dhanbati' ? 'Showering golden blessings…' : 'Celebrating together…');
+      }
       SoundEngine.playChime();
-      spawnParticles(ev.fxType, 18);
-      activeFxIntervals[ev.id] = setInterval(() => spawnParticles(ev.fxType, 9), 820);
+      spawnParticles(ev.fxType, ev.id === 'dhanbati' ? 24 : 20, ev.id === 'dhanbati' ? 50 : null, ev.id === 'dhanbati' ? 50 : null);
+      activeFxIntervals[ev.id] = setInterval(() => spawnParticles(ev.fxType, 12), 680);
     }
   }
 
