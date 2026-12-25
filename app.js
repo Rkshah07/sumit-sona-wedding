@@ -215,6 +215,9 @@
   const TOTAL_PAGES = THANKYOU_PAGE_IDX + 1; // 16
 
   const RSVP_STORAGE_KEY = 'sumit_sona_rsvp_v2';
+  // Paste your deployed Google Apps Script Web App URL (ends with /exec) to record RSVPs live in Google Sheets:
+  // Sheet: https://docs.google.com/spreadsheets/d/19rEx4okfH3yJ4sRHOxiYRsTz9GxD5ZbV76vWiVBGr9g/edit
+  const RSVP_SHEET_WEBHOOK_URL = '';
   const RSVP_EVENT_CHIPS = ['Dhanbati', 'Haldi & Mandwa', 'Mehandi', 'Baraat', 'Wedding / Phera', 'Reception'];
 
   const WEDDING_VENUE = {
@@ -1715,6 +1718,29 @@
     note: '',
   };
 
+  function syncRsvpToGoogleSheet(payload, isUpdate = false) {
+    if (!RSVP_SHEET_WEBHOOK_URL || !RSVP_SHEET_WEBHOOK_URL.startsWith('https://script.google.com/')) {
+      return;
+    }
+    try {
+      fetch(RSVP_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: payload.name,
+          phone: payload.phone,
+          attending: Boolean(payload.attending),
+          guests: Number(payload.guests) || 1,
+          events: Array.isArray(payload.events) ? payload.events : [],
+          note: payload.note || '',
+          source: isUpdate ? 'Website (Updated)' : 'Website',
+        }),
+      }).catch(() => {});
+    } catch {}
+  }
+
   function getSavedRsvp() {
     try {
       const raw = localStorage.getItem(RSVP_STORAGE_KEY);
@@ -1967,7 +1993,9 @@
           note: (rsvpDraft.note || '').trim(),
           savedAt: new Date().toISOString(),
         };
+        const hadPreviousRsvp = Boolean(getSavedRsvp());
         try { localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(payload)); } catch {}
+        syncRsvpToGoogleSheet(payload, hadPreviousRsvp);
         SoundEngine.playChime();
         spawnParticles('wedding', 28, 50, 42);
         renderRsvpModal(false);
