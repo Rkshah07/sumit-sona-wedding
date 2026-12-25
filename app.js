@@ -258,6 +258,9 @@
   let autoPlayTimer = null;
   let activeMomentIdx = 0;
   let momentTimer = null;
+  let flipToken = 0;
+  let videoPlayTimer = null;
+  let cdNodes = null;
 
   /* =========================================================
      DOM REFS
@@ -312,10 +315,18 @@
     const seconds = totalSec % 60;
     const pad = (n) => String(n).padStart(2, '0');
 
-    document.querySelectorAll('[data-cd="days"]').forEach(el => { el.textContent = pad(days); });
-    document.querySelectorAll('[data-cd="hours"]').forEach(el => { el.textContent = pad(hours); });
-    document.querySelectorAll('[data-cd="minutes"]').forEach(el => { el.textContent = pad(minutes); });
-    document.querySelectorAll('[data-cd="seconds"]').forEach(el => { el.textContent = pad(seconds); });
+    if (!cdNodes) {
+      cdNodes = {
+        days: document.querySelectorAll('[data-cd="days"]'),
+        hours: document.querySelectorAll('[data-cd="hours"]'),
+        minutes: document.querySelectorAll('[data-cd="minutes"]'),
+        seconds: document.querySelectorAll('[data-cd="seconds"]'),
+      };
+    }
+    cdNodes.days.forEach(el => { el.textContent = pad(days); });
+    cdNodes.hours.forEach(el => { el.textContent = pad(hours); });
+    cdNodes.minutes.forEach(el => { el.textContent = pad(minutes); });
+    cdNodes.seconds.forEach(el => { el.textContent = pad(seconds); });
   }
 
   /* =========================================================
@@ -666,7 +677,7 @@
     // Sheet 1: COUPLE INTRO (Bride Sona on bottom spread matching card video!)
     sheetsStage.appendChild(createSheet(1, `
       <div class="sheet-face sheet-front" style="background:#f8ece2; border-color:#aa4666;">
-        <img class="sheet-art" src="${GROOM_PROFILE.lowerImg}" alt="${GROOM_PROFILE.lowerName}" />
+        <img class="sheet-art" decoding="async" src="${GROOM_PROFILE.lowerImg}" alt="${GROOM_PROFILE.lowerName}" />
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content couple-content">
           <div class="couple-top-text">
@@ -756,7 +767,7 @@
             muted
             loop
             playsinline
-            preload="auto"
+            preload="metadata"
           ></video>
         </div>
       ` : '';
@@ -792,7 +803,7 @@
       `;
 
       const bgHtml = ev.art
-        ? `<img class="sheet-art" src="${ev.art}" alt="${ev.title} border frame" />${hasClip ? '<div class="clip-backdrop-patch"></div>' : ''}`
+        ? `<img class="sheet-art" decoding="async" src="${ev.art}" alt="${ev.title} border frame" />${hasClip ? '<div class="clip-backdrop-patch"></div>' : ''}`
         : `<div class="baraat-frame"></div>`;
 
       sheetsStage.appendChild(createSheet(sheetIdx, `
@@ -915,7 +926,7 @@
     const calSheetIdx = CAL_PAGE_IDX;
     sheetsStage.appendChild(createSheet(calSheetIdx, `
       <div class="sheet-face sheet-front" style="background:#fcf3f5; border-color:#aa4666;">
-        <img class="sheet-art" src="assets/calendar_bg.jpg" alt="January 2027 wedding calendar background" />
+        <img class="sheet-art" decoding="async" src="assets/calendar_bg.jpg" alt="January 2027 wedding calendar background" />
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content calendar-page-content">
           <div class="cal-eyebrow">SAVE US A LITTLE SPACE</div>
@@ -1074,16 +1085,35 @@
   /* =========================================================
      SYNC EMBEDDED MP4 VIDEO CLIPS WITH ACTIVE PAGE
      ========================================================= */
-  function syncActiveVideoClips() {
+  function syncActiveVideoClips(delayPlay = false) {
+    clearTimeout(videoPlayTimer);
+    let activeVid = null;
     sheetsStage.querySelectorAll('video.event-clip').forEach(vid => {
       const pageIdx = Number(vid.dataset.videoPage);
+      if (Math.abs(pageIdx - currentPage) <= 1 && vid.preload !== 'auto') {
+        vid.preload = 'auto';
+      }
       if (pageIdx === currentPage) {
-        vid.currentTime = 0;
-        vid.play().catch(() => {});
+        activeVid = vid;
       } else {
         vid.pause();
       }
     });
+
+    if (!activeVid) return;
+    const startActive = () => {
+      if (Number(activeVid.dataset.videoPage) !== currentPage) return;
+      try {
+        if (activeVid.currentTime > 0.25) activeVid.currentTime = 0;
+      } catch {}
+      activeVid.play().catch(() => {});
+    };
+
+    if (delayPlay) {
+      videoPlayTimer = setTimeout(startActive, 280);
+    } else {
+      startActive();
+    }
   }
 
   /* =========================================================
@@ -1100,18 +1130,24 @@
     sheets.forEach((sheet, idx) => {
       const flipped = idx < currentPage;
       const isFlippingNow = idx === flippingIdx;
+      const isFarAhead = idx > currentPage + 1 && !isFlippingNow;
       sheet.classList.toggle('is-flipped', flipped);
 
       if (isFlippingNow) {
-        // Keep visibly arcing above the spiral rings throughout the flip!
+        // Keep visibly arcing above the spiral rings, fading cleanly before top header
         sheet.style.zIndex = String(48);
-        sheet.classList.remove('is-hidden-back');
+        sheet.classList.remove('is-hidden-back', 'is-far-stack');
       } else if (flipped) {
         sheet.style.zIndex = String(1 + idx);
         sheet.classList.add('is-hidden-back');
-      } else {
+        sheet.classList.remove('is-far-stack');
+      } else if (isFarAhead) {
         sheet.style.zIndex = String(TOTAL_PAGES + 10 - idx);
         sheet.classList.remove('is-hidden-back');
+        sheet.classList.add('is-far-stack');
+      } else {
+        sheet.style.zIndex = String(TOTAL_PAGES + 10 - idx);
+        sheet.classList.remove('is-hidden-back', 'is-far-stack');
       }
 
       if (!animate) {
@@ -1172,7 +1208,7 @@
       }, 3200);
     }
 
-    syncActiveVideoClips();
+    syncActiveVideoClips(animate);
     if (animate) stopAllEventAnimations();
   }
 
@@ -1183,6 +1219,7 @@
     if (target >= TOTAL_PAGES) target = 0;
     if (target === currentPage) return;
 
+    const myToken = ++flipToken;
     isTransitioning = true;
     const movingForward = target > currentPage;
     const flipIdx = movingForward ? currentPage : target;
@@ -1194,13 +1231,14 @@
       SoundEngine.start();
     }
 
-    // Clear previous reveal state so re-entering replays cascade smoothly
+    // Clear previous reveal/flip states so re-entering replays cascade smoothly
     sheetsStage.querySelectorAll('.sheet.is-revealing').forEach(s => s.classList.remove('is-revealing'));
+    sheetsStage.querySelectorAll('.sheet.is-flipping').forEach(s => s.classList.remove('is-flipping', 'is-flip-fwd', 'is-flip-back'));
 
     if (flipSheet) {
-      flipSheet.classList.remove('is-hidden-back');
-      flipSheet.classList.add('is-flipping');
-      // Force layout before transform so transition always arcs from 0 -> 178 smoothly
+      flipSheet.classList.remove('is-hidden-back', 'is-far-stack');
+      flipSheet.classList.add('is-flipping', movingForward ? 'is-flip-fwd' : 'is-flip-back');
+      // Force layout before transform so transition always arcs cleanly
       void flipSheet.offsetWidth;
     }
 
@@ -1208,14 +1246,14 @@
     applyPageState(true, flipIdx);
 
     if (nextSheet) {
-      // Restart reveal animation cleanly on incoming page
-      void nextSheet.offsetWidth;
+      nextSheet.classList.remove('is-far-stack', 'is-hidden-back');
       nextSheet.classList.add('is-revealing');
     }
 
     setTimeout(() => {
+      if (myToken !== flipToken) return;
       if (flipSheet) {
-        flipSheet.classList.remove('is-flipping');
+        flipSheet.classList.remove('is-flipping', 'is-flip-fwd', 'is-flip-back');
         if (flipIdx < currentPage) {
           flipSheet.classList.add('is-hidden-back');
           flipSheet.style.zIndex = String(1 + flipIdx);
@@ -1224,11 +1262,11 @@
         }
       }
       isTransitioning = false;
-    }, 880);
+    }, 640);
 
     setTimeout(() => {
       if (nextSheet) nextSheet.classList.remove('is-revealing');
-    }, 1150);
+    }, 850);
   }
 
   function nextPage(userInitiated = true) {
@@ -2290,13 +2328,17 @@
     dragCurrentY = e.clientY;
     const dy = dragStartY - dragCurrentY;
     if (dy > 0 && currentPage < TOTAL_PAGES - 1) {
-      activeDragSheet.style.transform = `rotateX(${Math.min(82, dy * 0.42)}deg)`;
+      const deg = Math.min(78, dy * 0.42);
+      activeDragSheet.style.transform = `rotateX(${deg}deg)`;
+      activeDragSheet.style.opacity = deg > 52 ? String(Math.max(0.25, 1 - (deg - 52) / 36)) : '';
     } else if (dy < 0 && currentPage > 0) {
       const prevEl = sheetsStage.querySelector(`.sheet[data-index="${currentPage - 1}"]`);
       if (prevEl) {
-        prevEl.classList.remove('is-hidden-back');
+        prevEl.classList.remove('is-hidden-back', 'is-far-stack');
         prevEl.style.transition = 'none';
-        prevEl.style.transform = `rotateX(${Math.max(96, 176 + dy * 0.42)}deg)`;
+        const deg = Math.max(96, 176 + dy * 0.42);
+        prevEl.style.transform = `rotateX(${deg}deg)`;
+        prevEl.style.opacity = String(Math.min(1, Math.max(0, (130 - deg) / 36)));
       }
     }
   });
@@ -2308,11 +2350,13 @@
     if (activeDragSheet) {
       activeDragSheet.style.transition = '';
       activeDragSheet.style.transform = '';
+      activeDragSheet.style.opacity = '';
     }
     const prevEl = sheetsStage.querySelector(`.sheet[data-index="${currentPage - 1}"]`);
     if (prevEl) {
       prevEl.style.transition = '';
       prevEl.style.transform = '';
+      prevEl.style.opacity = '';
     }
     if (dy > 55) nextPage(true);
     else if (dy < -55) prevPage();

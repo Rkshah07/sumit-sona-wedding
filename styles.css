@@ -18,8 +18,8 @@
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
   --sheet-w: min(410px, calc(100vw - 46px));
   --sheet-h: min(490px, calc(100dvh - 205px));
-  --flip-dur: 0.86s;
-  --flip-ease: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --flip-dur: 0.62s;
+  --flip-ease: cubic-bezier(0.28, 0.1, 0.22, 1);
 }
 
 *, *::before, *::after {
@@ -151,7 +151,8 @@ html, body {
 /* Top Header */
 .top-chrome {
   position: relative;
-  z-index: 30;
+  z-index: 120;
+  transform: translateZ(0);
   width: 100%;
   flex-shrink: 0;
   display: flex;
@@ -208,7 +209,8 @@ html, body {
 /* Auto-Play Film Control */
 .top-pill-row {
   position: relative;
-  z-index: 40;
+  z-index: 120;
+  transform: translateZ(0);
   flex-shrink: 0;
   margin-top: 8px;
   display: inline-flex;
@@ -251,7 +253,8 @@ html, body {
 /* 3D Deck Viewport */
 .deck-viewport {
   position: relative;
-  z-index: 10;
+  z-index: 5;
+  isolation: isolate;
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -272,7 +275,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  z-index: 35;
+  z-index: 60;
 }
 
 .page-dot {
@@ -305,14 +308,13 @@ html, body {
   height: 30px;
   border-radius: 999px;
   border: 1px solid rgba(94, 29, 54, 0.2);
-  background: rgba(255, 248, 244, 0.72);
+  background: rgba(255, 248, 244, 0.9);
   color: var(--burgundy);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 35;
-  backdrop-filter: blur(4px);
+  z-index: 60;
   transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
@@ -331,9 +333,8 @@ html, body {
   width: var(--sheet-w);
   height: var(--sheet-h);
   transform-style: preserve-3d;
-  transition: transform 0.88s cubic-bezier(0.28, 0.12, 0.22, 1);
+  transition: transform 0.68s cubic-bezier(0.28, 0.12, 0.22, 1);
   transform: translateY(8px);
-  will-change: transform;
 }
 
 /* Cover 3D tilted stand look with gentle luxury studio breathe */
@@ -466,6 +467,7 @@ html, body {
   justify-content: space-between;
   align-items: center;
   z-index: 60;
+  transform: translateZ(4px);
   pointer-events: none;
 }
 
@@ -586,8 +588,7 @@ html, body {
   inset: 0;
   transform-origin: center top;
   transform-style: preserve-3d;
-  transition: transform var(--flip-dur) var(--flip-ease), opacity 0.28s ease;
-  will-change: transform, opacity;
+  transition: transform var(--flip-dur) var(--flip-ease);
   cursor: grab;
   backface-visibility: visible;
 }
@@ -601,14 +602,33 @@ html, body {
   pointer-events: none;
 }
 
-/* Keep sheet visibly arcing upward over the spirals during active flip */
+@keyframes flipArcFadeOut {
+  0%, 44% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+
+@keyframes flipArcFadeIn {
+  0%, 24% { opacity: 0; }
+  58%, 100% { opacity: 1; }
+}
+
+/* Keep sheet visibly arcing upward off the spirals, then fade out cleanly before reaching top header! */
 .sheet.is-flipping {
   z-index: 48 !important;
-  opacity: 1 !important;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
-.sheet.is-hidden-back {
+.sheet.is-flipping.is-flip-fwd {
+  animation: flipArcFadeOut var(--flip-dur) ease-out forwards;
+}
+
+.sheet.is-flipping.is-flip-back {
+  animation: flipArcFadeIn var(--flip-dur) ease-in forwards;
+}
+
+.sheet.is-hidden-back,
+.sheet.is-far-stack {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -676,7 +696,7 @@ html, body {
 }
 
 .sheet.is-revealing .sheet-cast-shadow {
-  animation: castShadowSweep 0.88s cubic-bezier(0.28, 0.08, 0.24, 1) forwards;
+  animation: castShadowSweep 0.64s cubic-bezier(0.28, 0.08, 0.24, 1) forwards;
 }
 
 @keyframes castShadowSweep {
@@ -968,8 +988,7 @@ html, body {
 }
 
 .couple-lineage-pill {
-  background: rgba(255, 252, 248, 0.86);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 252, 248, 0.93);
   border: 1px solid rgba(54, 82, 73, 0.2);
   border-radius: 14px;
   padding: 8px 14px;
@@ -1162,8 +1181,7 @@ html, body {
 
 .memory-btn {
   appearance: none;
-  background: rgba(255, 252, 248, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 252, 248, 0.92);
   border: 1.2px solid rgba(94, 29, 54, 0.28);
   color: var(--event-accent, var(--burgundy));
   border-radius: 999px;
@@ -1206,8 +1224,7 @@ html, body {
   color: var(--event-accent, var(--burgundy));
   opacity: 0.95;
   text-align: center;
-  background: rgba(255, 251, 246, 0.82);
-  backdrop-filter: blur(4px);
+  background: rgba(255, 251, 246, 0.92);
   padding: 2px 9px;
   border-radius: 999px;
   max-width: 170px;
@@ -1235,8 +1252,7 @@ html, body {
 .barat-note {
   position: relative;
   z-index: 4;
-  background: rgba(255, 250, 244, 0.92);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 250, 244, 0.95);
   border: 1px solid rgba(156, 66, 33, 0.24);
   border-radius: 999px;
   padding: 3px 10px;
@@ -1258,9 +1274,8 @@ html, body {
 }
 
 .meta-pill {
-  background: rgba(255, 252, 248, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 252, 248, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 14px;
   padding: 8px 10px;
   text-align: center;
@@ -1318,7 +1333,6 @@ html, body {
   font-weight: 500;
   color: var(--burgundy);
   cursor: pointer;
-  backdrop-filter: blur(6px);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1407,8 +1421,7 @@ html, body {
 .cal-month-box {
   margin-top: 6px;
   width: 100%;
-  background: rgba(255, 248, 250, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 248, 250, 0.9);
   border-radius: 13px;
   padding: 8px 10px 6px;
   border: 1px solid rgba(173, 73, 104, 0.16);
@@ -1662,8 +1675,7 @@ html, body {
 .cal-note-card {
   margin-top: 5px;
   width: 100%;
-  background: rgba(255, 250, 248, 0.82);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 250, 248, 0.92);
   border-radius: 12px;
   padding: 7px 12px;
   font-family: var(--font-display);
@@ -1726,7 +1738,8 @@ html, body {
 /* Bottom Chrome */
 .bottom-chrome {
   position: relative;
-  z-index: 30;
+  z-index: 120;
+  transform: translateZ(0);
   flex-shrink: 0;
   width: 100%;
   display: grid;
@@ -1823,8 +1836,8 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(58, 16, 32, 0.52);
-  backdrop-filter: blur(6px);
+  background: rgba(58, 16, 32, 0.56);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2345,8 +2358,8 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 260;
-  background: rgba(34, 10, 20, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(34, 10, 20, 0.94);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2663,8 +2676,8 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(62, 20, 36, 0.5);
-  backdrop-filter: blur(8px);
+  background: rgba(62, 20, 36, 0.56);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
