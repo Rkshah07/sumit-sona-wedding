@@ -217,7 +217,7 @@
   const RSVP_STORAGE_KEY = 'sumit_sona_rsvp_v2';
   // Paste your deployed Google Apps Script Web App URL (ends with /exec) to record RSVPs live in Google Sheets:
   // Sheet: https://docs.google.com/spreadsheets/d/19rEx4okfH3yJ4sRHOxiYRsTz9GxD5ZbV76vWiVBGr9g/edit
-  const RSVP_SHEET_WEBHOOK_URL = '';
+  const RSVP_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOA6vPs0okD3lcQXaUGjgbVWfiYHg1BqCHvGoB9XgGNle_XkQkeeLTRhksWfHShZXdsQ/exec';
   const RSVP_EVENT_CHIPS = ['Dhanbati', 'Haldi & Mandwa', 'Mehandi', 'Baraat', 'Wedding / Phera', 'Reception'];
 
   const WEDDING_VENUE = {
