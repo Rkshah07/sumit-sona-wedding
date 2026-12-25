@@ -818,8 +818,8 @@
             <div class="event-header">
               <div class="event-eyebrow">
                 <img class="event-crest-mini" src="assets/couple_logo.png" alt="Sumit &amp; Sona crest" decoding="async" />
+                <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
                 <span>${ev.eyebrow}</span>
-                <img class="event-crest-mini" src="assets/couple_logo.png" alt="" aria-hidden="true" decoding="async" style="visibility:hidden;" />
               </div>
               <h2 class="event-title">${ev.title}</h2>
               <div class="event-subtitle">${ev.subtitle}</div>
@@ -2115,8 +2115,11 @@
           <div class="invite-mini-name ${isHi ? 'is-hi' : ''}">${isHi ? 'चि० सुमित प्रकाश' : 'Sumit Prakash'}</div>
           <div class="invite-mini-sub">${isHi ? 'सुपुत्र: श्री अशोक प्रकाश<br>एवं श्रीमती नीलू देवी<br>बैरिया, डालटनगंज' : 'S/o Mr Ashok Prakash<br>&amp; Mrs Neelu Devi<br>Bairiya, Daltonganj'}</div>
         </div>
-        <div class="invite-couple-logo" aria-label="Sumit &amp; Sona wedding crest">
-          <img src="assets/couple_logo.png" alt="Sumit &amp; Sona groom and bride logo" decoding="async" />
+        <div class="invite-couple-center" aria-label="Sumit &amp; Sona wedding crest">
+          <div class="invite-couple-logo">
+            <img src="assets/couple_logo.png" alt="Sumit &amp; Sona groom and bride logo" decoding="async" />
+          </div>
+          <div class="invite-monogram">S<span>&amp;</span>S</div>
         </div>
         <div class="invite-mini-person">
           <span class="invite-role-tag">${isHi ? 'वधू' : 'BRIDE'}</span>

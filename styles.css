@@ -1015,12 +1015,12 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--event-accent, var(--burgundy));
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .event-crest-mini {
@@ -1029,6 +1029,28 @@ html, body {
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 1px 3px rgba(94, 29, 54, 0.16));
+}
+
+.event-monogram {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--burgundy-deep);
+  background: linear-gradient(135deg, rgba(255, 252, 246, 0.92), rgba(247, 232, 212, 0.88));
+  border: 1px solid rgba(184, 138, 68, 0.42);
+  border-radius: 999px;
+  padding: 0.5px 6px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.event-monogram-amp {
+  color: #b88a44;
+  font-style: italic;
+  margin: 0 1px;
 }
 
 .event-title {
@@ -2110,16 +2132,25 @@ html, body {
   align-items: center;
 }
 
-/* Bespoke royal Groom & Bride crest emblem bridging Sumit & Sona */
+/* Bespoke royal Groom & Bride crest emblem + S & S monogram bridging Sumit & Sona */
+.invite-couple-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex-shrink: 0;
+  z-index: 4;
+}
+
 .invite-couple-logo {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  z-index: 4;
 }
 
 .invite-couple-logo img {
@@ -2128,6 +2159,27 @@ html, body {
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 3px 8px rgba(94, 29, 54, 0.16));
+}
+
+.invite-monogram {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--burgundy-deep);
+  line-height: 1;
+  background: linear-gradient(135deg, #fffaf4 0%, #f5e2cf 100%);
+  border: 1px solid rgba(184, 138, 68, 0.55);
+  border-radius: 999px;
+  padding: 1.5px 6.5px;
+  box-shadow: 0 2px 6px rgba(94, 29, 54, 0.1);
+  white-space: nowrap;
+}
+
+.invite-monogram span {
+  color: #b88a44;
+  margin: 0 0.5px;
 }
 
 .invite-mini-person {
