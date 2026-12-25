@@ -763,7 +763,7 @@
           <video
             class="event-clip"
             data-video-page="${sheetIdx}"
-            src="${ev.clip}"
+            src="${ev.clip}?v=32"
             muted
             loop
             playsinline
@@ -1316,7 +1316,7 @@
     Object.values(activeFxIntervals).forEach(clearInterval);
     activeFxIntervals = {};
     sheetsStage.querySelectorAll('.sheet').forEach(s => {
-      s.classList.remove('is-playing-memory', 'anim-memory', 'anim-sway', 'anim-giggle');
+      s.classList.remove('is-playing-memory', 'anim-memory', 'anim-dhol', 'anim-sway', 'anim-giggle');
     });
     EVENTS.forEach(ev => {
       if (ev.actionType !== 'rub') {
@@ -1382,17 +1382,20 @@
     if (!isActive) {
       sheet.classList.add('is-playing-memory');
       if (!ev.clip && ev.actionType === 'memory') sheet.classList.add('anim-memory');
-      if (!ev.clip && ev.actionType === 'sway') sheet.classList.add('anim-sway');
-      if (!ev.clip && ev.actionType === 'giggle') sheet.classList.add('anim-giggle');
+      if (ev.id === 'baraat') sheet.classList.add('anim-dhol');
+      else if (ev.actionType === 'sway') sheet.classList.add('anim-sway');
+      if (ev.actionType === 'giggle') sheet.classList.add('anim-giggle');
       btn.textContent = 'Pause';
       btn.classList.add('is-active');
       if (cap) {
         cap.textContent = ev.id === 'wedding'
           ? 'Showering floral blessings…'
-          : (ev.id === 'dhanbati' ? 'Showering golden blessings…' : 'Celebrating together…');
+          : (ev.id === 'dhanbati'
+            ? 'Showering golden blessings…'
+            : (ev.id === 'baraat' ? 'Dhol beats playing…' : 'Celebrating together…'));
       }
       SoundEngine.playChime();
-      spawnParticles(ev.fxType, ev.id === 'dhanbati' ? 24 : 20, ev.id === 'dhanbati' ? 50 : null, ev.id === 'dhanbati' ? 50 : null);
+      spawnParticles(ev.fxType, ev.id === 'dhanbati' || ev.id === 'baraat' ? 24 : 20, 50, ev.id === 'baraat' ? 46 : 50);
       activeFxIntervals[ev.id] = setInterval(() => spawnParticles(ev.fxType, 12), 680);
     }
   }
