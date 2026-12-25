@@ -2113,7 +2113,7 @@
         <div class="invite-mini-person">
           <span class="invite-role-tag">${isHi ? 'वर' : 'GROOM'}</span>
           <div class="invite-mini-name ${isHi ? 'is-hi' : ''}">${isHi ? 'चि० सुमित प्रकाश' : 'Sumit Prakash'}</div>
-          <div class="invite-mini-sub">${isHi ? 'सुपुत्र: श्री अशोक प्रकाश<br>एवं श्रीमती नीलू देवी<br>बैरिया, डालटनगंज' : 'S/o Mr Ashok Prakash &amp;<br>Mrs Neelu Devi<br>Bairiya, Daltonganj'}</div>
+          <div class="invite-mini-sub">${isHi ? 'सुपुत्र: श्री अशोक प्रकाश<br>एवं श्रीमती नीलू देवी<br>बैरिया, डालटनगंज' : 'S/o Mr Ashok Prakash<br>&amp; Mrs Neelu Devi<br>Bairiya, Daltonganj'}</div>
         </div>
         <div class="invite-couple-logo" aria-label="Sumit &amp; Sona wedding crest">
           <img src="assets/couple_logo.png" alt="Sumit &amp; Sona groom and bride logo" decoding="async" />
@@ -2121,7 +2121,7 @@
         <div class="invite-mini-person">
           <span class="invite-role-tag">${isHi ? 'वधू' : 'BRIDE'}</span>
           <div class="invite-mini-name ${isHi ? 'is-hi' : ''}">${isHi ? 'आयु० सोना गुप्ता' : 'Sona Gupta'}</div>
-          <div class="invite-mini-sub">${isHi ? 'सुपुत्री: श्री ओम प्रकाश गुप्ता<br>एवं श्रीमती बसन्ती देवी<br>हीरापुर, धनबाद' : 'D/o Mr Om Prakash Gupta &amp;<br>Mrs Basanti Devi<br>Hirapur, Dhanbad'}</div>
+          <div class="invite-mini-sub">${isHi ? 'सुपुत्री: श्री ओम प्रकाश गुप्ता<br>एवं श्रीमती बसन्ती देवी<br>हीरापुर, धनबाद' : 'D/o Mr Om Prakash Gupta<br>&amp; Mrs Basanti Devi<br>Hirapur, Dhanbad'}</div>
         </div>
       </div>
 

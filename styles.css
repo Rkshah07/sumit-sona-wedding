@@ -2113,8 +2113,8 @@ html, body {
 /* Bespoke royal Groom & Bride crest emblem bridging Sumit & Sona */
 .invite-couple-logo {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2134,7 +2134,7 @@ html, body {
   background: linear-gradient(180deg, rgba(255, 253, 250, 0.96) 0%, rgba(252, 241, 237, 0.92) 100%);
   border: 1px solid rgba(184, 138, 68, 0.36);
   border-radius: 12px;
-  padding: 5px 6px 6px;
+  padding: 4px 5px 5px;
   text-align: center;
   box-shadow: 0 4px 12px rgba(94, 29, 54, 0.06);
   display: flex;
@@ -2154,20 +2154,20 @@ html, body {
 
 .invite-mini-name {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--burgundy-deep);
-  line-height: 1.06;
+  line-height: 1.08;
 }
 
 .invite-mini-name.is-hi {
   font-family: var(--font-serif-hi);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .invite-mini-sub {
-  font-size: 8px;
-  line-height: 1.28;
+  font-size: 7.2px;
+  line-height: 1.24;
   color: #633d4b;
   margin-top: 2px;
 }
@@ -2177,7 +2177,7 @@ html, body {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 4.5px;
+  gap: 3.5px;
   flex: 1;
   justify-content: center;
 }
@@ -2189,7 +2189,7 @@ html, body {
   border-left: 3.5px solid var(--ev-color, #9e2f50);
   border-radius: 10px;
   background: linear-gradient(90deg, var(--ev-tint, rgba(255, 248, 244, 0.94)) 0%, rgba(255, 253, 251, 0.96) 55%);
-  padding: 4.5px 8px 4.5px 9px;
+  padding: 3.5px 7px 3.5px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
