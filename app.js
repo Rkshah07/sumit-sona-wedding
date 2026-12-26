@@ -1824,7 +1824,7 @@
         body: JSON.stringify({
           name: payload.name,
           phone: payload.phone,
-          attending: Boolean(payload.attending),
+          attending: payload.attending === 'yes' || payload.attending === true,
           guests: Number(payload.guests) || 1,
           events: Array.isArray(payload.events) ? payload.events : [],
           note: payload.note || '',
