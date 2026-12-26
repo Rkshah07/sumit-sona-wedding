@@ -2011,7 +2011,7 @@
 
         <div class="rsvp-ed-field">
           <label class="rsvp-ed-label" for="rsvpEdNote">Your wishes &amp; blessings</label>
-          <input class="rsvp-ed-input" id="rsvpEdNote" type="text" placeholder="Write your heartfelt wishes for Sumit & Sona…" value="${escapeHtml(rsvpDraft.note)}" />
+          <input class="rsvp-ed-input" id="rsvpEdNote" type="text" placeholder="Wishes for Sumit &amp; Sona…" value="${escapeHtml(rsvpDraft.note)}" />
         </div>
 
         <div class="rsvp-ed-submit-row" style="gap:10px; flex-wrap:wrap;">
