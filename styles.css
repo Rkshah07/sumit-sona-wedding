@@ -1100,15 +1100,14 @@ html, body {
   pointer-events: none;
   z-index: 1;
   background:
-    radial-gradient(circle at 12% 14%, rgba(235, 165, 36, 0.24) 0%, transparent 20%),
-    radial-gradient(circle at 88% 14%, rgba(235, 165, 36, 0.24) 0%, transparent 20%),
-    radial-gradient(circle at 50% 48%, rgba(255, 252, 236, 0.72) 0%, transparent 56%),
-    radial-gradient(circle at 50% 94%, rgba(201, 123, 54, 0.16) 0%, transparent 46%),
-    #fef5d6;
+    radial-gradient(circle at 12% 14%, rgba(235, 165, 36, 0.2) 0%, transparent 20%),
+    radial-gradient(circle at 88% 14%, rgba(235, 165, 36, 0.2) 0%, transparent 20%),
+    radial-gradient(circle at 50% 94%, rgba(201, 123, 54, 0.14) 0%, transparent 46%),
+    #fff6d9;
   box-shadow:
-    inset 0 0 0 10px rgba(254, 245, 214, 0.92),
+    inset 0 0 0 10px rgba(255, 246, 217, 0.92),
     inset 0 0 0 11.5px rgba(201, 123, 54, 0.42),
-    inset 0 0 0 15px rgba(254, 245, 214, 0.85),
+    inset 0 0 0 15px rgba(255, 246, 217, 0.85),
     inset 0 0 0 16px rgba(201, 123, 54, 0.2);
 }
 

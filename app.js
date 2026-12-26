@@ -61,11 +61,11 @@
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
       accent: '#9a6400',
-      bgTint: '#fffbcb',
+      bgTint: '#fffbcd',
       borderColor: '#cf9b2e',
       art: 'assets/event_haldi.jpg',
       clip: 'assets/clip_haldi.mp4',
-      clipBg: '#fffbcb',
+      clipBg: '#fffbcd',
       clipWide: false,
       actionType: 'rub',
       actionLabel: 'Apply haldi',
@@ -91,11 +91,11 @@
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
       accent: '#1b5d42',
-      bgTint: '#eafde7',
+      bgTint: '#ecfdea',
       borderColor: '#2f8462',
       art: 'assets/event_mehandi.jpg',
       clip: 'assets/clip_mehndi.mp4',
-      clipBg: '#eafde7',
+      clipBg: '#ecfdea',
       clipWide: true,
       actionType: 'rub',
       actionLabel: 'Apply mehndi',
@@ -122,11 +122,11 @@
       mapQuery: 'Milano Hotel and Banquet Memco More Hirak Road Dhanbad Jharkhand 826010',
       mapUrl: 'https://share.google/819BWtkJksRR73fox',
       accent: '#9c4221',
-      bgTint: '#fef5d6',
+      bgTint: '#fff6d9',
       borderColor: '#c97b36',
       art: null,
       clip: 'assets/clip_baraat.mp4',
-      clipBg: '#fef5d6',
+      clipBg: '#fff6d9',
       clipWide: true,
       clipCompact: true,
       actionType: 'sway',
@@ -154,11 +154,11 @@
       mapQuery: 'Milano Hotel and Banquet Memco More Hirak Road Dhanbad Jharkhand 826010',
       mapUrl: 'https://share.google/819BWtkJksRR73fox',
       accent: '#7c1f3a',
-      bgTint: '#fdf1e5',
+      bgTint: '#fff2e9',
       borderColor: '#b04868',
       art: 'assets/event_wedding.jpg',
       clip: 'assets/clip_wedding.mp4',
-      clipBg: '#fdf1e5',
+      clipBg: '#fff2e9',
       clipWide: false,
       actionType: 'sway',
       actionLabel: 'Shower petals',
@@ -766,7 +766,7 @@
           <video
             class="event-clip"
             data-video-page="${sheetIdx}"
-            src="${ev.clip}?v=32"
+            src="${ev.clip}?v=40"
             muted
             loop
             playsinline
