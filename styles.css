@@ -4538,6 +4538,19 @@ html, body {
   animation: musicFabPulse 2.1s ease-out infinite;
 }
 
+.music-fab .music-fab-slash {
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.music-fab.is-playing .music-fab-slash {
+  opacity: 0;
+}
+
+.music-fab:not(.is-playing) {
+  opacity: 0.78;
+}
+
 @keyframes musicFabPulse {
   0%, 100% { box-shadow: 0 6px 18px rgba(72, 18, 38, 0.34), 0 0 0 0 rgba(184, 138, 68, 0.5); }
   50% { box-shadow: 0 6px 20px rgba(72, 18, 38, 0.38), 0 0 0 9px rgba(184, 138, 68, 0); }

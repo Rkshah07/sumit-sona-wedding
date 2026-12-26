@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=62" />
+  <link rel="stylesheet" href="styles.css?v=67" />
 </head>
 <body>
   <div class="ambient-backdrop" aria-hidden="true">
@@ -162,14 +162,15 @@
           class="music-fab"
           id="musicFab"
           type="button"
-          aria-label="Music controls"
-          aria-expanded="false"
-          title="Wedding music — Saajanji Ghar Aaye"
+          aria-label="Toggle wedding music on or off"
+          aria-pressed="false"
+          title="Tap to turn Saajanji Ghar Aaye on / off"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
             <circle cx="18" cy="16" r="3"></circle>
+            <line class="music-fab-slash" x1="3" y1="3" x2="21" y2="21"></line>
           </svg>
         </button>
       </div>
@@ -296,6 +297,6 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=62"></script>
+  <script src="app.js?v=67"></script>
 </body>
 </html>

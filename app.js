@@ -438,16 +438,25 @@
 
   const SoundEngine = (() => {
     let ctx = null;
+    let noiseBuffer = null;
     let wantPlay = false;
     let isPlaying = false;
+    let masterMuted = false;
 
     function updateUi(playing) {
       isPlaying = playing;
-      audioToggle.classList.toggle('is-playing', playing);
-      audioToggle.setAttribute('aria-pressed', String(playing));
-      audioToggle.title = playing ? `Mute (${TRACK_LABEL})` : `Play ${TRACK_LABEL}`;
+      const anySoundOn = !masterMuted;
+      // Top-right speaker shows MASTER sound state (ON = music or flip sound allowed; OFF = total silence!)
+      audioToggle.classList.toggle('is-playing', anySoundOn);
+      audioToggle.setAttribute('aria-pressed', String(anySoundOn));
+      audioToggle.title = anySoundOn
+        ? 'Mute all sound (music & page-flip)'
+        : 'Unmute sound (music & page-flip)';
+      // Bottom-left ♪ button shows ONLY Saajanji Ghar Aaye music state
       if (musicFab) {
         musicFab.classList.toggle('is-playing', playing);
+        musicFab.setAttribute('aria-pressed', String(playing));
+        musicFab.title = playing ? 'Turn off music (enables page-flip sound)' : 'Turn on Saajanji Ghar Aaye';
       }
       if (musicPopToggle) {
         musicPopToggle.textContent = playing ? 'Pause' : 'Play';
@@ -486,7 +495,130 @@
       return ctx;
     }
 
+    function ensureNoiseBuffer(c) {
+      if (noiseBuffer) return noiseBuffer;
+      const len = Math.floor(c.sampleRate * 0.72);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      // Lush pink-tinted thick cardstock noise (natural organic paper texture)
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + w * 0.0555179;
+        b1 = 0.99332 * b1 + w * 0.0750759;
+        b2 = 0.96900 * b2 + w * 0.1538520;
+        b3 = 0.86650 * b3 + w * 0.3104856;
+        b4 = 0.55000 * b4 + w * 0.5329522;
+        b5 = -0.7616 * b5 - w * 0.0168980;
+        d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.145;
+        b6 = w * 0.115926;
+      }
+      noiseBuffer = buf;
+      return buf;
+    }
+
+    // Tactile heavy-cardstock spiral desk calendar page-flip sound synced to the 0.62s 3D flip!
+    // Plays ONLY when master speaker is ON AND Saajanji music is paused/off;
+    // silent while music is playing or when master speaker is muted.
+    function playPageFlip(forward = true) {
+      if (masterMuted || isPlaying) return;
+      const c = ensureCtx();
+      if (!c) return;
+      const now = c.currentTime;
+      const buf = ensureNoiseBuffer(c);
+      const jitter = 0.95 + Math.random() * 0.10;
+      const master = isPlaying ? 0.92 : 1.0;
+
+      // 1) Finger lift & thick-cardstock corner detach (0–85ms)
+      const lift = c.createBufferSource();
+      lift.buffer = buf;
+      const liftFilter = c.createBiquadFilter();
+      liftFilter.type = 'bandpass';
+      liftFilter.Q.setValueAtTime(1.5, now);
+      liftFilter.frequency.setValueAtTime((forward ? 2800 : 2100) * jitter, now);
+      liftFilter.frequency.exponentialRampToValueAtTime(1250 * jitter, now + 0.085);
+      const liftGain = c.createGain();
+      liftGain.gain.setValueAtTime(0.0001, now);
+      liftGain.gain.linearRampToValueAtTime(0.36 * master, now + 0.018);
+      liftGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.10);
+      lift.connect(liftFilter);
+      liftFilter.connect(liftGain);
+      liftGain.connect(c.destination);
+      lift.start(now, Math.random() * 0.04, 0.12);
+
+      // 2) Full sweeping paper arc whoosh synced across 0.04s → 0.50s (matches 0.62s 3D flip!)
+      const whoosh = c.createBufferSource();
+      whoosh.buffer = buf;
+      const wFilter = c.createBiquadFilter();
+      wFilter.type = 'bandpass';
+      wFilter.Q.setValueAtTime(1.15, now + 0.04);
+      const fStart = (forward ? 720 : 1050) * jitter;
+      const fPeak = (forward ? 2650 : 2200) * jitter;
+      const fEnd = (forward ? 760 : 620) * jitter;
+      wFilter.frequency.setValueAtTime(fStart, now + 0.04);
+      wFilter.frequency.exponentialRampToValueAtTime(fPeak, now + 0.21);
+      wFilter.frequency.exponentialRampToValueAtTime(fEnd, now + 0.49);
+      const wGain = c.createGain();
+      wGain.gain.setValueAtTime(0.0001, now + 0.04);
+      wGain.gain.linearRampToValueAtTime(0.58 * master, now + 0.15);
+      wGain.gain.exponentialRampToValueAtTime(0.28 * master, now + 0.34);
+      wGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+      whoosh.connect(wFilter);
+      wFilter.connect(wGain);
+      wGain.connect(c.destination);
+      whoosh.start(now + 0.04, Math.random() * 0.06, 0.52);
+
+      // 3) Crisp glossy-paper edge flick right at the flip apex (~0.20s)
+      const flick = c.createBufferSource();
+      flick.buffer = buf;
+      const fFilter = c.createBiquadFilter();
+      fFilter.type = 'highpass';
+      fFilter.frequency.setValueAtTime(2900 * jitter, now + 0.16);
+      fFilter.frequency.exponentialRampToValueAtTime(1800 * jitter, now + 0.31);
+      const fGain = c.createGain();
+      fGain.gain.setValueAtTime(0.0001, now + 0.16);
+      fGain.gain.linearRampToValueAtTime(0.24 * master, now + 0.21);
+      fGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+      flick.connect(fFilter);
+      fFilter.connect(fGain);
+      fGain.connect(c.destination);
+      flick.start(now + 0.16, Math.random() * 0.08, 0.22);
+
+      // 4) Cushioned cardstock landing thump (0.43s → 0.57s)
+      const settle = c.createBufferSource();
+      settle.buffer = buf;
+      const tFilter = c.createBiquadFilter();
+      tFilter.type = 'bandpass';
+      tFilter.Q.setValueAtTime(0.95, now + 0.42);
+      tFilter.frequency.setValueAtTime(260 * jitter, now + 0.42);
+      const tGain = c.createGain();
+      tGain.gain.setValueAtTime(0.0001, now + 0.42);
+      tGain.gain.linearRampToValueAtTime(0.42 * master, now + 0.455);
+      tGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.59);
+      settle.connect(tFilter);
+      tFilter.connect(tGain);
+      tGain.connect(c.destination);
+      settle.start(now + 0.42, Math.random() * 0.05, 0.2);
+
+      // 5) Two delicate spiral-wire micro-ticks as the sheet settles on the metal binding
+      [0.44, 0.485].forEach((offset, i) => {
+        const ring = c.createOscillator();
+        const ringGain = c.createGain();
+        ring.type = 'triangle';
+        ring.frequency.setValueAtTime((i === 0 ? 3450 : 2850) * jitter, now + offset);
+        ring.frequency.exponentialRampToValueAtTime(2200 * jitter, now + offset + 0.03);
+        ringGain.gain.setValueAtTime(0.0001, now + offset);
+        ringGain.gain.linearRampToValueAtTime((i === 0 ? 0.014 : 0.009) * master, now + offset + 0.004);
+        ringGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.036);
+        ring.connect(ringGain);
+        ringGain.connect(c.destination);
+        ring.start(now + offset);
+        ring.stop(now + offset + 0.04);
+      });
+    }
+
     function playChime() {
+      if (masterMuted) return;
       const c = ensureCtx();
       if (!c) return;
       const now = c.currentTime;
@@ -506,18 +638,53 @@
     }
 
     function start() {
+      masterMuted = false;
       wantPlay = true;
       startPrimary();
     }
 
-    function stop() {
+    function stopMusicOnly() {
+      // Pause ONLY Saajanji Ghar Aaye — keep master speaker ON so page-flip sound stays active!
       wantPlay = false;
       pauseAllPlayers();
       updateUi(false);
     }
 
+    function toggleMusic() {
+      if (wantPlay || isPlaying) {
+        stopMusicOnly();
+        showToast('Music OFF · Page-flip sound ON');
+      } else {
+        start();
+        showToast('Music ON · Saajanji Ghar Aaye ♪');
+      }
+    }
+
+    function toggleMasterMute() {
+      if (!masterMuted) {
+        // Mute EVERYTHING: no music, no page-flip sound, no chime
+        masterMuted = true;
+        pauseAllPlayers();
+        updateUi(false);
+        showToast('All sound muted');
+      } else {
+        // Unmute sound (resume music if user had it playing)
+        masterMuted = false;
+        if (wantPlay) {
+          startPrimary();
+        } else {
+          updateUi(false);
+        }
+        showToast('Sound enabled (page-flip ready)');
+      }
+    }
+
+    function stop() {
+      stopMusicOnly();
+    }
+
     function toggle() {
-      if (wantPlay || isPlaying) stop(); else start();
+      toggleMasterMute();
     }
 
     // Auto-pause cleanly when switching browser tabs, resume when returning
@@ -525,7 +692,7 @@
       if (document.hidden && isPlaying) {
         pauseAllPlayers();
         updateUi(false);
-      } else if (!document.hidden && wantPlay && primaryMusic) {
+      } else if (!document.hidden && !masterMuted && wantPlay && primaryMusic) {
         primaryMusic.play().then(() => updateUi(true)).catch(() => {});
       }
     });
@@ -536,8 +703,13 @@
       start,
       stop,
       toggle,
-      switchTrack: () => start(),
+      toggleMasterMute,
+      toggleMusic,
+      switchTrack: () => toggleMusic(),
       playChime,
+      playPageFlip,
+      unlock: () => ensureCtx(),
+      get masterMuted() { return masterMuted; },
       get track() { return 'primary'; },
       get playing() { return isPlaying; }
     };
@@ -1407,6 +1579,9 @@
       // Force layout before transform so transition always arcs cleanly
       void flipSheet.offsetWidth;
     }
+
+    // Play realistic physical spiral-calendar page-flip sound right on the turn!
+    SoundEngine.playPageFlip(movingForward);
 
     currentPage = target;
     applyPageState(true, flipIdx);
@@ -2756,34 +2931,15 @@
     nextPage(true);
   });
   prevBtn.addEventListener('click', prevPage);
-  audioToggle.addEventListener('click', () => SoundEngine.toggle());
+  audioToggle.addEventListener('click', () => SoundEngine.toggleMasterMute());
 
-  if (musicFab && musicPopover) {
+  if (musicFab) {
     musicFab.addEventListener('click', (e) => {
       e.stopPropagation();
-      const willOpen = musicPopover.hidden;
-      musicPopover.hidden = !willOpen;
-      musicFab.setAttribute('aria-expanded', String(willOpen));
-    });
-    if (musicPopToggle) {
-      musicPopToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        SoundEngine.toggle();
-      });
-    }
-    document.querySelectorAll('[data-track]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        SoundEngine.switchTrack(btn.dataset.track);
-      });
-    });
-    document.addEventListener('click', (e) => {
-      if (!musicPopover.hidden && musicFabWrap && !musicFabWrap.contains(e.target)) {
-        musicPopover.hidden = true;
-        musicFab.setAttribute('aria-expanded', 'false');
-      }
+      SoundEngine.toggleMusic();
     });
   }
+  if (musicPopover) musicPopover.hidden = true;
   openCardMini.addEventListener('click', () => openDetailsModal(null));
   closeModal.addEventListener('click', closeDetailsModal);
   detailsModal.addEventListener('click', (e) => {
