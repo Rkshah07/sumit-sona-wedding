@@ -274,7 +274,7 @@ html, body {
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   z-index: 60;
 }
 
@@ -2976,6 +2976,354 @@ html, body {
   font-size: 11px;
   color: #624651;
   margin: 2px 0 8px;
+}
+
+/* =========================================================
+   SACRED BLESSING ARCH & SEVEN PROMISES (सात फेरे) SHEETS
+   ========================================================= */
+.royal-front {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(168, 72, 114, 0.28), transparent 54%),
+    radial-gradient(circle at 50% 80%, rgba(212, 152, 74, 0.16), transparent 55%),
+    linear-gradient(180deg, #4b1530 0%, #341122 50%, #260b18 100%) !important;
+  border-color: #cfa255 !important;
+  color: #f9eff4;
+}
+
+.blessing-sheet-content {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+}
+
+.ganesha-arch-frame {
+  width: 100%;
+  height: 100%;
+  padding: 22px 16px 16px;
+  border: 1px solid rgba(226, 184, 108, 0.5);
+  border-radius: 155px 155px 18px 18px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(212, 162, 82, 0.16), transparent 64%),
+    linear-gradient(180deg, rgba(96, 22, 54, 0.62) 0%, rgba(50, 12, 30, 0.72) 100%);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.58);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ganesha-arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 148px 148px 13px 13px;
+  border: 1px solid rgba(226, 184, 108, 0.22);
+  pointer-events: none;
+}
+
+.blessing-shubh {
+  font-family: 'Noto Serif Devanagari', var(--font-display), serif;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: rgba(242, 208, 138, 0.88);
+  margin: 0;
+}
+
+.blessing-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin: 2px 0;
+}
+
+.blessing-name {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 7.2vw, 33px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f6e0ae;
+  line-height: 1.12;
+}
+
+.blessing-weds {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(235, 198, 128, 0.78);
+  padding: 2px 0;
+}
+
+.blessing-ganesh-line {
+  font-family: 'Noto Serif Devanagari', var(--font-display), serif;
+  font-size: 13.5px;
+  color: #f7e6bf;
+  letter-spacing: 0.04em;
+  margin: 2px 0 0;
+}
+
+.ganesha-svg {
+  width: 78px;
+  height: 78px;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(232, 186, 98, 0.45));
+  margin: 2px auto;
+}
+
+.blessing-shloka {
+  font-family: 'Noto Serif Devanagari', var(--font-display), serif;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.62;
+  color: rgba(250, 236, 212, 0.9);
+  margin: 0;
+}
+
+.blessing-mini-monogram {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(233, 196, 116, 0.72);
+  margin-top: 2px;
+}
+
+/* Seven Rounds, Seven Promises Sheet */
+.pheras-sheet-content {
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.pheras-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pheras-deva {
+  font-family: 'Noto Serif Devanagari', var(--font-display), serif;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  color: #e4be73;
+  margin: 0;
+}
+
+.pheras-title {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 6.2vw, 27px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff5f9;
+  margin: 0;
+}
+
+.phera-ring-wrap {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+.phera-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.phera-ring-track {
+  fill: none;
+  stroke: rgba(223, 185, 109, 0.24);
+  stroke-width: 2.5;
+}
+
+.phera-ring-progress {
+  fill: none;
+  stroke: #e9c474;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px rgba(233, 196, 116, 0.5));
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phera-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+
+.phera-flame {
+  width: 13px;
+  height: 17px;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(circle at 50% 62%, #fff8d6 0%, #f7b742 52%, #b85b18 96%);
+  box-shadow: 0 0 14px rgba(247, 183, 66, 0.78), 0 0 24px rgba(247, 183, 66, 0.36);
+  animation: pheraFlameFlicker 2s ease-in-out infinite alternate;
+}
+
+@keyframes pheraFlameFlicker {
+  from { transform: scale(0.94) rotate(-2deg); opacity: 0.92; }
+  to { transform: scale(1.07) rotate(2deg); opacity: 1; }
+}
+
+.phera-num {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff6fa;
+  transition: transform 0.28s ease, opacity 0.22s ease;
+}
+
+.phera-num.is-swapping {
+  transform: scale(0.78);
+  opacity: 0.25;
+}
+
+.phera-of {
+  font-family: var(--font-ui);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(245, 224, 188, 0.74);
+  margin-top: 2px;
+}
+
+.phera-card-stage {
+  width: 100%;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.phera-card-box {
+  width: 100%;
+  height: 100%;
+  max-height: 186px;
+  text-align: left;
+  padding: 15px 16px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(235, 198, 122, 0.65);
+  background: linear-gradient(155deg, rgba(84, 34, 52, 0.9) 0%, rgba(46, 17, 30, 0.96) 100%);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.phera-card-box.is-swapping {
+  opacity: 0.25;
+  transform: translateY(4px) scale(0.985);
+}
+
+.phera-kicker {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e4be73;
+  margin: 0 0 4px;
+}
+
+.phera-heading {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #fff5f8;
+  margin: 0 0 6px;
+}
+
+.phera-text {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: rgba(246, 232, 238, 0.92);
+  margin: 0 0 8px;
+}
+
+.phera-mantra {
+  font-family: 'Noto Serif Devanagari', var(--font-display), serif;
+  font-size: 13px;
+  color: #e6c278;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.pheras-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.phera-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 184, 108, 0.5);
+  background: rgba(255, 245, 230, 0.08);
+  color: #f3d79e;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.phera-nav-btn:hover {
+  background: rgba(226, 184, 108, 0.24);
+}
+
+.phera-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phera-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(235, 198, 122, 0.34);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.phera-dot.is-active {
+  width: 20px;
+  background: #e9c474;
 }
 
 /* --- GRAND FINALE "WILL YOU COME?" RSVP PAGE (matches uploaded video in current theme) --- */

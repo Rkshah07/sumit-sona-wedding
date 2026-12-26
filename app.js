@@ -207,17 +207,64 @@
     }
   ];
 
-  // 0 = Cover, 1 = Couple Intro, 2 = Scratch Card, 3 = Invitation & Schedule, 4..9 = 6 Events, 10 = Wedding Venue, 11 = Reception Venue, 12 = Our Moments, 13 = January 2027 Calendar, 14 = RSVP, 15 = Thank You & Contact
+  // 0 = Cover, 1 = Couple Intro, 2 = Scratch Card, 3 = Sacred Blessing Arch, 4 = Seven Promises (सात फेरे), 5 = Invitation & Schedule, 6..11 = 6 Events, 12 = Wedding Venue, 13 = Reception Venue, 14 = Our Moments, 15 = January 2027 Calendar, 16 = RSVP, 17 = Thank You & Contact
   const SCRATCH_PAGE_IDX = 2;
-  const INVITE_PAGE_IDX = 3;
-  const EVENT_START_IDX = 4;
-  const VENUE_PAGE_IDX = EVENT_START_IDX + EVENTS.length; // 10
-  const RECEPTION_VENUE_PAGE_IDX = VENUE_PAGE_IDX + 1; // 11
-  const MOMENTS_PAGE_IDX = RECEPTION_VENUE_PAGE_IDX + 1; // 12
-  const CAL_PAGE_IDX = MOMENTS_PAGE_IDX + 1; // 13
-  const RSVP_PAGE_IDX = CAL_PAGE_IDX + 1; // 14
-  const THANKYOU_PAGE_IDX = RSVP_PAGE_IDX + 1; // 15
-  const TOTAL_PAGES = THANKYOU_PAGE_IDX + 1; // 16
+  const BLESSING_PAGE_IDX = 3;
+  const PHERAS_PAGE_IDX = 4;
+  const INVITE_PAGE_IDX = 5;
+  const EVENT_START_IDX = 6;
+  const VENUE_PAGE_IDX = EVENT_START_IDX + EVENTS.length; // 12
+  const RECEPTION_VENUE_PAGE_IDX = VENUE_PAGE_IDX + 1; // 13
+  const MOMENTS_PAGE_IDX = RECEPTION_VENUE_PAGE_IDX + 1; // 14
+  const CAL_PAGE_IDX = MOMENTS_PAGE_IDX + 1; // 15
+  const RSVP_PAGE_IDX = CAL_PAGE_IDX + 1; // 16
+  const THANKYOU_PAGE_IDX = RSVP_PAGE_IDX + 1; // 17
+  const TOTAL_PAGES = THANKYOU_PAGE_IDX + 1; // 18
+
+  const SEVEN_PROMISES = [
+    {
+      label: 'PHERA ONE',
+      title: 'To provide',
+      text: 'That we will keep a home of plenty, and that neither of us will want for food, health or care while the other has it to give.',
+      mantra: 'ॐ इषे एकपदी भव',
+    },
+    {
+      label: 'PHERA TWO',
+      title: 'To grow strong',
+      text: 'That we will keep each other well in body and in mind, and face what comes with our strength pooled rather than counted separately.',
+      mantra: 'ॐ ऊर्जे द्विपदी भव',
+    },
+    {
+      label: 'PHERA THREE',
+      title: 'To prosper',
+      text: 'That we will look after what we build together, and spend it as gladly on others as on ourselves.',
+      mantra: 'ॐ रायस्पोषाय त्रिपदी भव',
+    },
+    {
+      label: 'PHERA FOUR',
+      title: 'To be happy',
+      text: 'That we will make each other laugh, and that our families will always find the door open and the kettle on.',
+      mantra: 'ॐ मायोभवाय चतुष्पदी भव',
+    },
+    {
+      label: 'PHERA FIVE',
+      title: 'To raise',
+      text: 'That we will care for the generations either side of us — those who raised us, and whoever comes after.',
+      mantra: 'ॐ प्रजाभ्यः पञ्चपदी भव',
+    },
+    {
+      label: 'PHERA SIX',
+      title: 'To keep faith',
+      text: 'That through every season, the good years and the thin ones, we will stay at each other’s side.',
+      mantra: 'ॐ ऋतुभ्यः षट्पदी भव',
+    },
+    {
+      label: 'PHERA SEVEN',
+      title: 'To be friends',
+      text: 'That above husband and wife, above every other thing we promise today, we will remain each other’s closest friend.',
+      mantra: 'ॐ सखे सप्तपदी भव',
+    },
+  ];
 
   const RSVP_STORAGE_KEY = 'sumit_sona_rsvp_v2';
   // Paste your deployed Google Apps Script Web App URL (ends with /exec) to record RSVPs live in Google Sheets:
@@ -275,7 +322,9 @@
   let momentTimer = null;
   let activeVenueIdx = 0;
   let venueTimer = null;
-  let activeLightboxMode = 'moments'; // 'moments' | 'venue'
+  let activePheraIdx = 0;
+  let pheraTimer = null;
+  let activeLightboxMode = 'moments'; // 'moments' | 'venue' | 'reception'
   let flipToken = 0;
   let videoPlayTimer = null;
   let cdNodes = null;
@@ -673,6 +722,8 @@
     if (currentPage === 0) delay = 2200;
     else if (currentPage === 1) delay = 3200;
     else if (currentPage === SCRATCH_PAGE_IDX) delay = 4800;
+    else if (currentPage === BLESSING_PAGE_IDX) delay = 4200;
+    else if (currentPage === PHERAS_PAGE_IDX) delay = 6800;
     else if (currentPage === INVITE_PAGE_IDX) delay = 5200;
     else if (currentPage === VENUE_PAGE_IDX) delay = 4600;
     else if (currentPage === RECEPTION_VENUE_PAGE_IDX) delay = 4600;
@@ -834,7 +885,102 @@
       </div>
     `));
 
-    // Sheet 3: INVITATION & FULL SCHEDULE CARD (all cards pop out one after another!)
+    // Sheet 3: SACRED GANESHA BLESSING ARCH (SUMIT WEDS SONA)
+    sheetsStage.appendChild(createSheet(BLESSING_PAGE_IDX, `
+      <div class="sheet-face sheet-front royal-front">
+        <div class="sheet-cast-shadow"></div>
+        <div class="sheet-content blessing-sheet-content">
+          <div class="ganesha-arch-frame">
+            <p class="blessing-shubh">॥ शुभ विवाह ॥</p>
+            <div class="blessing-pair">
+              <span class="blessing-name">SUMIT</span>
+              <span class="blessing-weds">WEDS</span>
+              <span class="blessing-name">SONA</span>
+            </div>
+            <p class="blessing-ganesh-line">॥ श्री गणेशाय नमः ॥</p>
+            <svg class="ganesha-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ganesha-gold-groom" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f9e6b2" />
+                  <stop offset="50%" stop-color="#d7a855" />
+                  <stop offset="100%" stop-color="#a6742b" />
+                </linearGradient>
+              </defs>
+              <path d="M46 28 C52 14, 68 14, 74 28" stroke="url(#ganesha-gold-groom)" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="60" cy="11" r="3" fill="url(#ganesha-gold-groom)" />
+              <path d="M40 33 H80" stroke="url(#ganesha-gold-groom)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M55 38 Q60 44 65 38" stroke="url(#ganesha-gold-groom)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="60" cy="44" r="2.2" fill="url(#ganesha-gold-groom)" />
+              <path d="M44 42 C24 38, 16 62, 34 74 C38 76, 43 74, 46 68" stroke="url(#ganesha-gold-groom)" stroke-width="3" stroke-linecap="round" />
+              <path d="M76 42 C96 38, 104 62, 86 74 C82 76, 77 74, 74 68" stroke="url(#ganesha-gold-groom)" stroke-width="3" stroke-linecap="round" />
+              <path d="M44 42 C48 56, 70 54, 66 72 C62 88, 46 92, 50 103 C53 111, 66 112, 71 104 C74 99, 71 93, 66 94" stroke="url(#ganesha-gold-groom)" stroke-width="4" stroke-linecap="round" />
+              <path d="M68 62 C76 62, 80 68, 77 74" stroke="url(#ganesha-gold-groom)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 82 C36 90, 38 104, 52 108" stroke="url(#ganesha-gold-groom)" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+              <circle cx="52" cy="52" r="2" fill="url(#ganesha-gold-groom)" />
+              <circle cx="68" cy="52" r="2" fill="url(#ganesha-gold-groom)" />
+            </svg>
+            <p class="blessing-shloka">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+              निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            </p>
+            <span class="blessing-mini-monogram">S &amp; S · 19 January 2027</span>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-face sheet-back">
+        <span>॥ शुभ विवाह ॥ · Sumit weds Sona</span>
+      </div>
+    `));
+
+    // Sheet 4: SEVEN ROUNDS, SEVEN PROMISES (सात फेरे)
+    const pheraDotsHtml = SEVEN_PROMISES.map((p, idx) => `
+      <button type="button" class="phera-dot ${idx === 0 ? 'is-active' : ''}" data-phera-dot="${idx}" aria-label="Show Phera ${idx + 1}: ${p.title}"></button>
+    `).join('');
+    const initPhera = SEVEN_PROMISES[0];
+    const PHERA_CIRC = 2 * Math.PI * 44;
+    const initOffset = (PHERA_CIRC * (1 - 1 / SEVEN_PROMISES.length)).toFixed(2);
+    sheetsStage.appendChild(createSheet(PHERAS_PAGE_IDX, `
+      <div class="sheet-face sheet-front royal-front">
+        <div class="sheet-cast-shadow"></div>
+        <div class="sheet-content pheras-sheet-content">
+          <div class="pheras-header">
+            <p class="pheras-deva">सात फेरे</p>
+            <h2 class="pheras-title">Seven rounds,<br />seven promises</h2>
+          </div>
+          <div class="phera-ring-wrap" aria-hidden="true">
+            <svg class="phera-ring-svg" viewBox="0 0 104 104">
+              <circle class="phera-ring-track" cx="52" cy="52" r="44" />
+              <circle class="phera-ring-progress" id="pheraRingProgress" cx="52" cy="52" r="44" stroke-dasharray="${PHERA_CIRC.toFixed(2)}" stroke-dashoffset="${initOffset}" />
+            </svg>
+            <div class="phera-ring-center">
+              <span class="phera-flame" aria-hidden="true"></span>
+              <span class="phera-num" id="pheraNum">1</span>
+              <span class="phera-of">OF SEVEN</span>
+            </div>
+          </div>
+          <div class="phera-card-stage" id="pheraCardStage" role="region" aria-label="Seven wedding phera promises">
+            <article class="phera-card-box" id="pheraCardBox">
+              <div>
+                <p class="phera-kicker" id="pheraKicker">${initPhera.label}</p>
+                <h3 class="phera-heading" id="pheraHeading">${initPhera.title}</h3>
+                <p class="phera-text" id="pheraText">${initPhera.text}</p>
+              </div>
+              <p class="phera-mantra" id="pheraMantra">${initPhera.mantra}</p>
+            </article>
+          </div>
+          <div class="pheras-controls">
+            <button type="button" class="phera-nav-btn" id="pheraPrevBtn" aria-label="Previous promise">‹</button>
+            <div class="phera-dots" id="pheraDots">${pheraDotsHtml}</div>
+            <button type="button" class="phera-nav-btn" id="pheraNextBtn" aria-label="Next promise">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-face sheet-back">
+        <span>सात फेरे · Seven Promises</span>
+      </div>
+    `));
+
+    // Sheet 5: INVITATION & FULL SCHEDULE CARD (all cards pop out one after another!)
     sheetsStage.appendChild(createSheet(INVITE_PAGE_IDX, `
       <div class="sheet-face sheet-front" style="background:linear-gradient(180deg, #fffaf4 0%, #f8ece1 100%); border-color:#b88a44;">
         <div class="sheet-cast-shadow"></div>
@@ -1320,7 +1466,9 @@
       turnCtaLabel.textContent = 'Turn the page';
       let nextName = 'RSVP';
       if (currentPage === 1) nextName = 'Scratch the Date';
-      else if (currentPage === SCRATCH_PAGE_IDX) nextName = 'Invitation & Schedule';
+      else if (currentPage === SCRATCH_PAGE_IDX) nextName = 'Sumit weds Sona';
+      else if (currentPage === BLESSING_PAGE_IDX) nextName = 'Seven Promises';
+      else if (currentPage === PHERAS_PAGE_IDX) nextName = 'Invitation & Schedule';
       else if (currentPage === INVITE_PAGE_IDX) nextName = EVENTS[0].title;
       else if (currentPage === VENUE_PAGE_IDX) nextName = 'Reception Venue';
       else if (currentPage === RECEPTION_VENUE_PAGE_IDX) nextName = 'Our Moments';
@@ -1346,9 +1494,17 @@
       }
     }
 
-    // Auto-cycle Our Moments & Wedding Venue photos gently only while viewing each page
+    // Auto-cycle Our Moments, Wedding Venue & Seven Promises gently only while viewing each page
     clearInterval(momentTimer);
     clearInterval(venueTimer);
+    clearInterval(pheraTimer);
+    if (currentPage === PHERAS_PAGE_IDX) {
+      pheraTimer = setInterval(() => {
+        if (currentPage === PHERAS_PAGE_IDX) {
+          setActivePhera((activePheraIdx + 1) % SEVEN_PROMISES.length);
+        }
+      }, 4200);
+    }
     if (currentPage === MOMENTS_PAGE_IDX) {
       momentTimer = setInterval(() => {
         if (photoLightbox.hidden && currentPage === MOMENTS_PAGE_IDX) {
@@ -1646,6 +1802,62 @@
       receptionPhotoCard.addEventListener('click', (e) => {
         e.stopPropagation();
         openReceptionLightbox();
+      });
+    }
+
+    // Seven Rounds, Seven Promises (सात फेरे) controls
+    const resetPheraTimer = () => {
+      clearInterval(pheraTimer);
+      if (currentPage === PHERAS_PAGE_IDX) {
+        pheraTimer = setInterval(() => {
+          if (currentPage === PHERAS_PAGE_IDX) {
+            setActivePhera((activePheraIdx + 1) % SEVEN_PROMISES.length);
+          }
+        }, 4200);
+      }
+    };
+    const pPrev = document.getElementById('pheraPrevBtn');
+    const pNext = document.getElementById('pheraNextBtn');
+    if (pPrev) {
+      pPrev.addEventListener('pointerdown', (e) => e.stopPropagation());
+      pPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setActivePhera(activePheraIdx - 1);
+        resetPheraTimer();
+      });
+    }
+    if (pNext) {
+      pNext.addEventListener('pointerdown', (e) => e.stopPropagation());
+      pNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setActivePhera(activePheraIdx + 1);
+        resetPheraTimer();
+      });
+    }
+    sheetsStage.querySelectorAll('[data-phera-dot]').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setActivePhera(Number(btn.dataset.pheraDot));
+        resetPheraTimer();
+      });
+    });
+    const pStage = document.getElementById('pheraCardStage');
+    if (pStage) {
+      let pxStart = null;
+      pStage.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        pxStart = e.clientX;
+      });
+      pStage.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (pxStart !== null && Math.abs(e.clientX - pxStart) > 24) {
+          setActivePhera(activePheraIdx + (e.clientX < pxStart ? 1 : -1));
+        } else {
+          setActivePhera(activePheraIdx + 1);
+        }
+        pxStart = null;
+        resetPheraTimer();
       });
     }
 
@@ -2239,6 +2451,47 @@
     return String(str || '').replace(/[&<>"']/g, ch => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
+  }
+
+  /* =========================================================
+     SEVEN ROUNDS, SEVEN PROMISES (सात फेरे)
+     ========================================================= */
+  function setActivePhera(idx) {
+    activePheraIdx = (idx + SEVEN_PROMISES.length) % SEVEN_PROMISES.length;
+    const p = SEVEN_PROMISES[activePheraIdx];
+    const PHERA_CIRC = 2 * Math.PI * 44;
+    const ringEl = document.getElementById('pheraRingProgress');
+    const numEl = document.getElementById('pheraNum');
+    const boxEl = document.getElementById('pheraCardBox');
+    const kickerEl = document.getElementById('pheraKicker');
+    const headEl = document.getElementById('pheraHeading');
+    const textEl = document.getElementById('pheraText');
+    const mantraEl = document.getElementById('pheraMantra');
+
+    if (ringEl) {
+      const offset = PHERA_CIRC * (1 - (activePheraIdx + 1) / SEVEN_PROMISES.length);
+      ringEl.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (numEl) {
+      numEl.classList.add('is-swapping');
+      setTimeout(() => {
+        numEl.textContent = String(activePheraIdx + 1);
+        numEl.classList.remove('is-swapping');
+      }, 110);
+    }
+    if (boxEl) {
+      boxEl.classList.add('is-swapping');
+      setTimeout(() => {
+        if (kickerEl) kickerEl.textContent = p.label;
+        if (headEl) headEl.textContent = p.title;
+        if (textEl) textEl.textContent = p.text;
+        if (mantraEl) mantraEl.textContent = p.mantra;
+        boxEl.classList.remove('is-swapping');
+      }, 110);
+    }
+    sheetsStage.querySelectorAll('[data-phera-dot]').forEach(dot => {
+      dot.classList.toggle('is-active', Number(dot.dataset.pheraDot) === activePheraIdx);
+    });
   }
 
   /* =========================================================
