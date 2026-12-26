@@ -1025,11 +1025,39 @@ html, body {
 }
 
 .event-crest-mini {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 1px 3px rgba(94, 29, 54, 0.16));
+}
+
+.page-crest-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.page-crest-row.is-hero {
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.page-crest-row.is-hero .event-crest-mini {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 3px 8px rgba(94, 29, 54, 0.18));
+}
+
+.page-crest-row.is-hero .event-monogram {
+  font-size: 13px;
+  padding: 2px 9px;
+}
+
+.venue-sheet-content {
+  gap: 8px;
 }
 
 .event-monogram {

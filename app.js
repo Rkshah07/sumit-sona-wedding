@@ -906,7 +906,7 @@
           <div class="sheet-content">
             <div class="event-header">
               <div class="event-eyebrow">
-                <img class="event-crest-mini" src="assets/couple_logo.png" alt="Sumit &amp; Sona crest" decoding="async" />
+                <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
                 <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
                 <span>${ev.eyebrow}</span>
               </div>
@@ -940,6 +940,10 @@
       <div class="sheet-face sheet-front" style="background:linear-gradient(180deg, #fffaf6 0%, #f8eef1 100%); border-color:#b25673;">
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content venue-sheet-content">
+          <div class="page-crest-row">
+            <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+            <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+          </div>
           <span class="venue-pill-tag">${WEDDING_VENUE.badge}</span>
           <div class="venue-photo-card">
             <img src="${WEDDING_VENUE.photo}" alt="${WEDDING_VENUE.name}" />
@@ -963,6 +967,10 @@
       <div class="sheet-face sheet-front" style="background:linear-gradient(180deg, #fffaf6 0%, #f8eef1 100%); border-color:#b25673;">
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content venue-sheet-content">
+          <div class="page-crest-row">
+            <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+            <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+          </div>
           <span class="venue-pill-tag">${RECEPTION_VENUE.badge}</span>
           <div class="venue-photo-card">
             <img src="${RECEPTION_VENUE.photo}" alt="${RECEPTION_VENUE.name}" style="object-position:center 40%;" />
@@ -997,7 +1005,11 @@
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content moments-sheet-content">
           <div class="moments-header">
-            <div class="moments-eyebrow">CAPTURED MEMORIES</div>
+            <div class="moments-eyebrow page-crest-row">
+              <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+              <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+              <span>CAPTURED MEMORIES</span>
+            </div>
             <h2 class="moments-title">Our Moments</h2>
           </div>
 
@@ -1025,7 +1037,11 @@
         <img class="sheet-art" decoding="async" src="assets/calendar_bg.jpg" alt="January 2027 wedding calendar background" />
         <div class="sheet-cast-shadow"></div>
         <div class="sheet-content calendar-page-content">
-          <div class="cal-eyebrow">SAVE US A LITTLE SPACE</div>
+          <div class="cal-eyebrow page-crest-row">
+            <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+            <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+            <span>SAVE US A LITTLE SPACE</span>
+          </div>
           <h2 class="cal-title">A day with our people</h2>
 
           <div class="cal-month-box">
@@ -1098,7 +1114,11 @@
           <span class="invite-corner is-br" aria-hidden="true">${tyCornerSvg}</span>
 
           <div class="thankyou-header">
-            <div class="thankyou-eyebrow">WITH GRATITUDE &amp; LOVE</div>
+            <div class="thankyou-eyebrow page-crest-row">
+              <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+              <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+              <span>WITH GRATITUDE &amp; LOVE</span>
+            </div>
             <h2 class="thankyou-title">Thank You</h2>
             <p class="thankyou-sub">Your blessings mean the world to our family</p>
           </div>
@@ -1873,6 +1893,10 @@
     if (saved) {
       const guestWord = Number(saved.guests) === 1 ? 'person' : 'people';
       box.innerHTML = `
+        <div class="page-crest-row is-hero">
+          <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+          <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+        </div>
         <h2 class="rsvp-cover-title">${saved.attending === 'yes' ? 'See you soon!' : 'With gratitude'}</h2>
         <div class="rsvp-cover-box">
           <div class="rsvp-cover-box-inner">
@@ -1890,6 +1914,10 @@
       `;
     } else {
       box.innerHTML = `
+        <div class="page-crest-row is-hero">
+          <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
+          <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
+        </div>
         <h2 class="rsvp-cover-title">Will you come?</h2>
         <div class="rsvp-cover-box">
           <div class="rsvp-cover-box-inner">
@@ -2206,7 +2234,7 @@
         </div>
         <div class="invite-couple-center" aria-label="Sumit &amp; Sona wedding crest">
           <div class="invite-couple-logo">
-            <img src="assets/couple_logo.png" alt="Sumit &amp; Sona groom and bride logo" decoding="async" />
+            <img src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona groom and bride logo" decoding="async" />
           </div>
           <div class="invite-monogram">S<span>&amp;</span>S</div>
         </div>
