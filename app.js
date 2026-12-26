@@ -51,6 +51,35 @@
       descriptionHi: 'विवाह उत्सव का शुभ शुभारम्भ — श्री गणेश एवं बड़ों के आशीर्वाद के साथ सुख, समृद्धि एवं मंगल कामनाओं का पावन अवसर।',
     },
     {
+      id: 'mocktail',
+      eyebrow: 'LET’S CELEBRATE',
+      title: 'Mocktail Party',
+      titleHi: 'मॉकटेल पार्टी',
+      subtitle: 'Twilight lights, mocktails & evening cheer',
+      dateLabel: '16 January 2027',
+      dayLabel: '7:00 PM onwards · Saturday',
+      venueShort: 'Bairiya, Daltonganj,\nJharkhand',
+      venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
+      mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
+      mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
+      accent: '#2c4166',
+      bgTint: '#f1f4fa',
+      borderColor: '#48608a',
+      art: 'assets/event_mocktail.jpg?v=59',
+      clip: null,
+      clipBg: '#f1f4fa',
+      actionType: 'memory',
+      actionLabel: 'Cheers together',
+      actionHint: 'Tap for sparkling celebration',
+      fxType: 'mocktail',
+      calDay: 16,
+      autoMs: 8000,
+      icsStart: '20270116T133000Z',
+      icsEnd: '20270116T163000Z',
+      descriptionEn: 'An evening of twilight fairy lights, sparkling mocktails, music, and laughter as family and friends kick off Sumit & Sona’s wedding celebrations together.',
+      descriptionHi: 'मॉकटेल पार्टी (शनिवार, 16 जनवरी 2027, संध्या 7 बजे से) — रोशनी, संगीत और खुशियों से सजी एक यादगार शाम, अपनों के संग।',
+    },
+    {
       id: 'haldi',
       eyebrow: 'LET’S CELEBRATE',
       title: 'Haldi & Mandwa',
@@ -270,7 +299,7 @@
   // Paste your deployed Google Apps Script Web App URL (ends with /exec) to record RSVPs live in Google Sheets:
   // Sheet: https://docs.google.com/spreadsheets/d/19rEx4okfH3yJ4sRHOxiYRsTz9GxD5ZbV76vWiVBGr9g/edit
   const RSVP_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzOA6vPs0okD3lcQXaUGjgbVWfiYHg1BqCHvGoB9XgGNle_XkQkeeLTRhksWfHShZXdsQ/exec';
-  const RSVP_EVENT_CHIPS = ['Dhanbati', 'Haldi & Mandwa', 'Mehandi', 'Baraat', 'Wedding / Phera', 'Reception'];
+  const RSVP_EVENT_CHIPS = ['Dhanbati', 'Mocktail Party', 'Haldi & Mandwa', 'Mehandi', 'Baraat', 'Wedding / Phera', 'Reception'];
 
   const WEDDING_VENUE = {
     badge: 'WEDDING / PHERA · TUE 19 JAN · 7:00 PM',
@@ -1419,6 +1448,7 @@
   function spawnParticles(type, count = 14, originX = null, originY = null) {
     const palettes = {
       dhanbati: ['#f6b93b', '#e58e26', '#f8c291', '#fff3c4'],
+      mocktail: ['#f9e29c', '#ff9eb5', '#93c5fd', '#fff7e6', '#d4af37'],
       haldi: ['#ffd32a', '#ffb142', '#ff9f1a', '#ffeaa7'],
       mehndi: ['#26a674', '#168058', '#d4af37', '#7bed9f'],
       wedding: ['#ff7b9c', '#f8a5c2', '#ffd1dc', '#ffb142', '#ffffff'],
@@ -1527,7 +1557,9 @@
           ? 'Showering floral blessings…'
           : (ev.id === 'dhanbati'
             ? 'Showering golden blessings…'
-            : (ev.id === 'baraat' ? 'Dhol beats playing…' : 'Celebrating together…'));
+            : (ev.id === 'mocktail'
+              ? 'Cheers under the twilight lights…'
+              : (ev.id === 'baraat' ? 'Dhol beats playing…' : 'Celebrating together…')));
       }
       SoundEngine.playChime();
       spawnParticles(ev.fxType, ev.id === 'dhanbati' || ev.id === 'baraat' ? 24 : 20, 50, ev.id === 'baraat' ? 46 : 50);
@@ -2402,6 +2434,7 @@
 
     const evStyles = {
       dhanbati:  { color: '#9a5422', tint: 'rgba(253, 241, 224, 0.92)', badge: 'rgba(185, 123, 76, 0.14)' },
+      mocktail:  { color: '#2e4873', tint: 'rgba(232, 239, 250, 0.94)', badge: 'rgba(72, 96, 138, 0.14)' },
       haldi:     { color: '#9d6b00', tint: 'rgba(255, 249, 214, 0.95)', badge: 'rgba(207, 155, 46, 0.16)' },
       mehandi:   { color: '#1b6345', tint: 'rgba(232, 249, 237, 0.95)', badge: 'rgba(47, 132, 98, 0.14)' },
       baraat:    { color: '#a34a1e', tint: 'rgba(254, 242, 212, 0.95)', badge: 'rgba(201, 123, 54, 0.16)' },
