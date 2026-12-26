@@ -269,7 +269,12 @@
   /* =========================================================
      DOM REFS
      ========================================================= */
+  const primaryMusic = document.getElementById('primaryMusic');
   const bgMusic = document.getElementById('bgMusic');
+  const musicFabWrap = document.getElementById('musicFabWrap');
+  const musicFab = document.getElementById('musicFab');
+  const musicPopover = document.getElementById('musicPopover');
+  const musicPopToggle = document.getElementById('musicPopToggle');
   const deskCalendar = document.getElementById('deskCalendar');
   const sheetsStage = document.getElementById('sheetsStage');
   const upperSpread = document.getElementById('upperSpread');
@@ -334,12 +339,18 @@
   }
 
   /* =========================================================
-     MUSIC ENGINE: Official YouTube "Chaudhary" (Coke Studio @ MTV)
-     with local acoustic guitar fallback (music.m4a)
+     DUAL-TRACK MUSIC ENGINE
+     Primary (default on Open our calendar): "Saajanji Ghar Aaye" (assets/wedding_primary.m4a)
+     Secondary (switchable via floating ♪ button): Official YouTube "Chaudhary" hook (6:00–6:45)
      ========================================================= */
   const YT_VIDEO_ID = '1gukvtH_a3I';
   const YT_START_SECONDS = 360; // 6:00 — user-selected hook start
   const YT_END_SECONDS = 405;   // 6:45 — loops back cleanly to 6:00 (or on ENDED)
+
+  const TRACK_LABELS = {
+    primary: 'Saajanji Ghar Aaye',
+    chaudhary: 'Chaudhary hook (6:00–6:45)',
+  };
 
   const SoundEngine = (() => {
     let ctx = null;
@@ -350,6 +361,7 @@
     let isPlaying = false;
     let usingFallback = false;
     let hookTimer = null;
+    let activeTrack = 'primary';
 
     function clearHookLoop() {
       clearInterval(hookTimer);
@@ -359,7 +371,7 @@
     function startHookLoop() {
       clearHookLoop();
       hookTimer = setInterval(() => {
-        if (!wantPlay || !ytReady || !ytPlayer || usingFallback) return;
+        if (!wantPlay || activeTrack !== 'chaudhary' || !ytReady || !ytPlayer || usingFallback) return;
         try {
           const t = ytPlayer.getCurrentTime();
           if (t >= YT_END_SECONDS || t < YT_START_SECONDS - 1) {
@@ -369,11 +381,35 @@
       }, 300);
     }
 
-    function updateUi(playing, label = 'Chaudhary · Coke Studio') {
+    function updateUi(playing) {
       isPlaying = playing;
+      const label = TRACK_LABELS[activeTrack] || 'Wedding music';
       audioToggle.classList.toggle('is-playing', playing);
       audioToggle.setAttribute('aria-pressed', String(playing));
       audioToggle.title = playing ? `Mute (${label})` : `Play ${label}`;
+      if (musicFab) {
+        musicFab.classList.toggle('is-playing', playing);
+      }
+      if (musicPopToggle) {
+        musicPopToggle.textContent = playing ? 'Pause' : 'Play';
+        musicPopToggle.classList.toggle('is-playing', playing);
+      }
+      document.querySelectorAll('[data-track]').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.track === activeTrack);
+      });
+    }
+
+    function pauseAllPlayers() {
+      clearHookLoop();
+      if (primaryMusic) {
+        try { primaryMusic.pause(); } catch {}
+      }
+      if (bgMusic) {
+        try { bgMusic.pause(); } catch {}
+      }
+      if (ytReady && ytPlayer) {
+        try { ytPlayer.pauseVideo(); } catch {}
+      }
     }
 
     function loadYouTubeApi() {
@@ -398,33 +434,35 @@
             events: {
               onReady: () => {
                 ytReady = true;
-                try { ytPlayer.setVolume(65); } catch {}
-                if (wantPlay) startYouTube();
+                try { ytPlayer.setVolume(68); } catch {}
+                if (wantPlay && activeTrack === 'chaudhary') startYouTube();
               },
               onStateChange: (ev) => {
+                if (activeTrack !== 'chaudhary') return;
                 if (ev.data === window.YT.PlayerState.PLAYING) {
                   usingFallback = false;
-                  bgMusic.pause();
+                  if (primaryMusic) primaryMusic.pause();
+                  if (bgMusic) bgMusic.pause();
                   startHookLoop();
-                  updateUi(true, 'Chaudhary hook (6:00–6:45)');
+                  updateUi(true);
                 } else if (ev.data === window.YT.PlayerState.ENDED) {
-                  if (wantPlay) {
+                  if (wantPlay && activeTrack === 'chaudhary') {
                     try { ytPlayer.seekTo(YT_START_SECONDS, true); ytPlayer.playVideo(); } catch {}
                   }
                 } else if (ev.data === window.YT.PlayerState.PAUSED && !wantPlay) {
                   clearHookLoop();
-                  updateUi(false, 'Chaudhary hook (6:00–6:45)');
+                  updateUi(false);
                 }
               },
               onError: () => {
                 ytFailed = true;
-                if (wantPlay) startFallback();
+                if (wantPlay && activeTrack === 'chaudhary') startFallback();
               }
             }
           });
         } catch {
           ytFailed = true;
-          if (wantPlay) startFallback();
+          if (wantPlay && activeTrack === 'chaudhary') startFallback();
         }
       };
 
@@ -434,35 +472,55 @@
       tag.async = true;
       tag.onerror = () => {
         ytFailed = true;
-        if (wantPlay) startFallback();
+        if (wantPlay && activeTrack === 'chaudhary') startFallback();
       };
       document.head.appendChild(tag);
     }
 
+    function startPrimary() {
+      pauseAllPlayers();
+      usingFallback = false;
+      if (!primaryMusic) {
+        startFallback();
+        return;
+      }
+      primaryMusic.volume = 0.72;
+      const p = primaryMusic.play();
+      updateUi(true);
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          updateUi(false);
+          showToast('Tap ♪ button to play Saajanji Ghar Aaye');
+        });
+      }
+    }
+
     function startYouTube() {
+      pauseAllPlayers();
       try {
         ytPlayer.unMute();
-        ytPlayer.setVolume(65);
+        ytPlayer.setVolume(68);
         const t = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
         if (t < YT_START_SECONDS || t >= YT_END_SECONDS) {
           ytPlayer.seekTo(YT_START_SECONDS, true);
         }
         ytPlayer.playVideo();
         startHookLoop();
-        updateUi(true, 'Chaudhary hook (6:00–6:45)');
+        updateUi(true);
       } catch {
         startFallback();
       }
     }
 
     function startFallback() {
+      pauseAllPlayers();
       usingFallback = true;
       bgMusic.volume = 0.65;
       bgMusic.play().then(() => {
-        updateUi(true, 'Acoustic guitar');
+        updateUi(true);
       }).catch(() => {
-        updateUi(false, 'Chaudhary · Coke Studio');
-        showToast('Tap speaker icon to play music');
+        updateUi(false);
+        showToast('Tap ♪ button to play music');
       });
     }
 
@@ -496,14 +554,17 @@
 
     function start() {
       wantPlay = true;
+      if (activeTrack === 'primary') {
+        startPrimary();
+        return;
+      }
       if (ytReady && ytPlayer && !ytFailed) {
         startYouTube();
       } else if (!ytFailed) {
         loadYouTubeApi();
-        updateUi(true, 'Chaudhary · Coke Studio');
-        // Safety fallback if YouTube player takes too long to respond
+        updateUi(true);
         setTimeout(() => {
-          if (wantPlay && !ytReady && !usingFallback) {
+          if (wantPlay && activeTrack === 'chaudhary' && !ytReady && !usingFallback) {
             startFallback();
           }
         }, 4000);
@@ -514,35 +575,52 @@
 
     function stop() {
       wantPlay = false;
-      clearHookLoop();
-      if (ytReady && ytPlayer) {
-        try { ytPlayer.pauseVideo(); } catch {}
+      pauseAllPlayers();
+      updateUi(false);
+    }
+
+    function switchTrack(track) {
+      if (!TRACK_LABELS[track]) return;
+      activeTrack = track;
+      if (track === 'chaudhary' && !ytReady && !ytFailed) {
+        loadYouTubeApi();
       }
-      bgMusic.pause();
-      updateUi(false, 'Chaudhary hook (6:00–6:45)');
+      start();
+      showToast(`Playing: ${TRACK_LABELS[track]} ♪`);
     }
 
     function toggle() {
       if (wantPlay || isPlaying) stop(); else start();
     }
 
-    // Auto-pause cleanly when switching browser tabs (same as mor-darwaza!)
+    // Auto-pause cleanly when switching browser tabs, resume active track when returning
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && isPlaying) {
-        clearHookLoop();
-        if (ytReady && ytPlayer) { try { ytPlayer.pauseVideo(); } catch {} }
-        bgMusic.pause();
-        updateUi(false, 'Chaudhary hook (6:00–6:45)');
+        pauseAllPlayers();
+        updateUi(false);
       } else if (!document.hidden && wantPlay) {
-        if (ytReady && ytPlayer && !ytFailed) { try { ytPlayer.playVideo(); startHookLoop(); } catch {} }
-        else if (usingFallback) bgMusic.play().catch(() => {});
+        if (activeTrack === 'primary' && primaryMusic) {
+          primaryMusic.play().then(() => updateUi(true)).catch(() => {});
+        } else if (ytReady && ytPlayer && !ytFailed) {
+          try { ytPlayer.playVideo(); startHookLoop(); updateUi(true); } catch {}
+        } else if (usingFallback) {
+          bgMusic.play().then(() => updateUi(true)).catch(() => {});
+        }
       }
     });
 
-    // Preload YouTube player gracefully
-    loadYouTubeApi();
+    // Warm UI state on init (don't waste mobile data preloading YouTube until needed)
+    updateUi(false);
 
-    return { start, stop, toggle, playChime, get playing() { return isPlaying; } };
+    return {
+      start,
+      stop,
+      toggle,
+      switchTrack,
+      playChime,
+      get track() { return activeTrack; },
+      get playing() { return isPlaying; }
+    };
   })();
 
   /* =========================================================
@@ -2329,12 +2407,50 @@
      CONTROLS & GESTURES
      ========================================================= */
   autoPlayBtn.addEventListener('click', () => {
-    if (autoPlayActive) stopAutoPlay(); else startAutoPlay();
+    if (autoPlayActive) {
+      stopAutoPlay();
+    } else {
+      if (!SoundEngine.playing) SoundEngine.start();
+      startAutoPlay();
+    }
   });
 
-  turnCta.addEventListener('click', () => nextPage(true));
+  turnCta.addEventListener('click', () => {
+    // Start primary wedding song synchronously inside the user gesture for instant iOS/Android playback!
+    if (currentPage === 0 && !SoundEngine.playing) {
+      SoundEngine.start();
+    }
+    nextPage(true);
+  });
   prevBtn.addEventListener('click', prevPage);
   audioToggle.addEventListener('click', () => SoundEngine.toggle());
+
+  if (musicFab && musicPopover) {
+    musicFab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = musicPopover.hidden;
+      musicPopover.hidden = !willOpen;
+      musicFab.setAttribute('aria-expanded', String(willOpen));
+    });
+    if (musicPopToggle) {
+      musicPopToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.toggle();
+      });
+    }
+    document.querySelectorAll('[data-track]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.switchTrack(btn.dataset.track);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!musicPopover.hidden && musicFabWrap && !musicFabWrap.contains(e.target)) {
+        musicPopover.hidden = true;
+        musicFab.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   openCardMini.addEventListener('click', () => openDetailsModal(null));
   closeModal.addEventListener('click', closeDetailsModal);
   detailsModal.addEventListener('click', (e) => {
