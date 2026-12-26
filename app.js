@@ -226,7 +226,14 @@
     name: 'Milano Hotel & Banquet',
     address: 'Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010',
     mapUrl: 'https://share.google/819BWtkJksRR73fox',
-    photo: 'assets/venue_milano.jpg',
+    photo: 'assets/venue_milano_1.jpg?v=48',
+    photos: [
+      { src: 'assets/venue_milano_1.jpg?v=48', caption: 'Main Entrance · Full Building' },
+      { src: 'assets/venue_milano_2.jpg?v=48', caption: 'Evening Exterior View' },
+      { src: 'assets/venue_milano_3.jpg?v=48', caption: 'Grand Banquet Hall' },
+      { src: 'assets/venue_milano_4.jpg?v=48', caption: 'Royal Dining Buffet' },
+      { src: 'assets/venue_milano_5.jpg?v=48', caption: 'Guest Suite Room' },
+    ],
   };
 
   const RECEPTION_VENUE = {
@@ -262,6 +269,9 @@
   let autoPlayTimer = null;
   let activeMomentIdx = 0;
   let momentTimer = null;
+  let activeVenueIdx = 0;
+  let venueTimer = null;
+  let activeLightboxMode = 'moments'; // 'moments' | 'venue'
   let flipToken = 0;
   let videoPlayTimer = null;
   let cdNodes = null;
@@ -935,7 +945,16 @@
       `));
     });
 
-    // Sheet 9: DEDICATED WEDDING / PHERA VENUE (Milano Hotel & Banquet)
+    // Sheet 9: DEDICATED WEDDING / PHERA VENUE (Milano Hotel & Banquet — 5-photo gallery with full building photo first!)
+    const venueMainImgsHtml = WEDDING_VENUE.photos.map((p, idx) => `
+      <img class="venue-gallery-img ${idx === activeVenueIdx ? 'is-active' : ''}" data-venue-main="${idx}" src="${p.src}" alt="${p.caption}" decoding="async" />
+    `).join('');
+    const venueThumbsHtml = WEDDING_VENUE.photos.map((p, idx) => `
+      <button class="venue-thumb-btn ${idx === activeVenueIdx ? 'is-active' : ''}" type="button" data-venue-thumb="${idx}" aria-label="View ${p.caption}">
+        <img src="${p.src}" alt="${p.caption}" decoding="async" />
+      </button>
+    `).join('');
+
     sheetsStage.appendChild(createSheet(VENUE_PAGE_IDX, `
       <div class="sheet-face sheet-front" style="background:linear-gradient(180deg, #fffaf6 0%, #f8eef1 100%); border-color:#b25673;">
         <div class="sheet-cast-shadow"></div>
@@ -945,12 +964,19 @@
             <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
           </div>
           <span class="venue-pill-tag">${WEDDING_VENUE.badge}</span>
-          <div class="venue-photo-card">
-            <img src="${WEDDING_VENUE.photo}" alt="${WEDDING_VENUE.name}" />
+          <div class="venue-gallery-card">
+            <div class="venue-gallery-frame" id="venueGalleryFrame" role="button" tabindex="0" aria-label="Open Milano Hotel photos full screen">
+              ${venueMainImgsHtml}
+              <div class="venue-gallery-caption">
+                <span id="venuePhotoCaption">${WEDDING_VENUE.photos[activeVenueIdx].caption}</span>
+                <span id="venuePhotoCount">${activeVenueIdx + 1} / ${WEDDING_VENUE.photos.length}</span>
+              </div>
+            </div>
+            <div class="venue-thumbs-row">${venueThumbsHtml}</div>
           </div>
           <div>
-            <h2 class="venue-name-display">${WEDDING_VENUE.name}</h2>
-            <p class="venue-address-line">${WEDDING_VENUE.address}</p>
+            <h2 class="venue-name-display" style="font-size:24px;">${WEDDING_VENUE.name}</h2>
+            <p class="venue-address-line" style="font-size:10.5px;">${WEDDING_VENUE.address}</p>
           </div>
           <a class="venue-directions-btn" href="${WEDDING_VENUE.mapUrl}" target="_blank" rel="noopener noreferrer">
             Get directions ↗
@@ -1314,14 +1340,22 @@
       }
     }
 
-    // Auto-cycle Our Moments photos gently only while viewing that page
+    // Auto-cycle Our Moments & Wedding Venue photos gently only while viewing each page
     clearInterval(momentTimer);
+    clearInterval(venueTimer);
     if (currentPage === MOMENTS_PAGE_IDX) {
       momentTimer = setInterval(() => {
         if (photoLightbox.hidden && currentPage === MOMENTS_PAGE_IDX) {
           setActiveMoment((activeMomentIdx + 1) % MOMENTS.length);
         }
       }, 3200);
+    }
+    if (currentPage === VENUE_PAGE_IDX) {
+      venueTimer = setInterval(() => {
+        if (photoLightbox.hidden && currentPage === VENUE_PAGE_IDX) {
+          setActiveVenuePhoto((activeVenueIdx + 1) % WEDDING_VENUE.photos.length);
+        }
+      }, 3600);
     }
 
     syncActiveVideoClips(animate);
@@ -1540,6 +1574,23 @@
         openDetailsModal(ev || null);
       });
     });
+
+    sheetsStage.querySelectorAll('[data-venue-thumb]').forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setActiveVenuePhoto(Number(btn.dataset.venueThumb));
+      });
+    });
+
+    const venueFrame = document.getElementById('venueGalleryFrame');
+    if (venueFrame) {
+      venueFrame.addEventListener('pointerdown', (e) => e.stopPropagation());
+      venueFrame.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openVenueLightbox(activeVenueIdx);
+      });
+    }
 
     sheetsStage.querySelectorAll('[data-moment-thumb]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -2134,6 +2185,21 @@
   /* =========================================================
      OUR MOMENTS GALLERY & FULLSCREEN LIGHTBOX
      ========================================================= */
+  function setActiveVenuePhoto(idx) {
+    activeVenueIdx = (idx + WEDDING_VENUE.photos.length) % WEDDING_VENUE.photos.length;
+    sheetsStage.querySelectorAll('[data-venue-main]').forEach(img => {
+      img.classList.toggle('is-active', Number(img.dataset.venueMain) === activeVenueIdx);
+    });
+    sheetsStage.querySelectorAll('[data-venue-thumb]').forEach(btn => {
+      btn.classList.toggle('is-active', Number(btn.dataset.venueThumb) === activeVenueIdx);
+    });
+    const capEl = document.getElementById('venuePhotoCaption');
+    const cntEl = document.getElementById('venuePhotoCount');
+    if (capEl) capEl.textContent = WEDDING_VENUE.photos[activeVenueIdx].caption;
+    if (cntEl) cntEl.textContent = `${activeVenueIdx + 1} / ${WEDDING_VENUE.photos.length}`;
+    if (activeLightboxMode === 'venue' && !photoLightbox.hidden) renderLightbox();
+  }
+
   function setActiveMoment(idx) {
     activeMomentIdx = (idx + MOMENTS.length) % MOMENTS.length;
     sheetsStage.querySelectorAll('[data-moment-main]').forEach(img => {
@@ -2146,11 +2212,20 @@
     const cntEl = document.getElementById('momentCount');
     if (capEl) capEl.textContent = MOMENTS[activeMomentIdx].caption;
     if (cntEl) cntEl.textContent = `${activeMomentIdx + 1} / ${MOMENTS.length}`;
-    if (!photoLightbox.hidden) renderLightbox();
+    if (activeLightboxMode === 'moments' && !photoLightbox.hidden) renderLightbox();
   }
 
   function openLightbox(idx) {
+    activeLightboxMode = 'moments';
     setActiveMoment(idx);
+    renderLightbox();
+    photoLightbox.hidden = false;
+  }
+
+  function openVenueLightbox(idx) {
+    activeLightboxMode = 'venue';
+    setActiveVenuePhoto(idx);
+    renderLightbox();
     photoLightbox.hidden = false;
   }
 
@@ -2159,11 +2234,13 @@
   }
 
   function renderLightbox() {
-    const m = MOMENTS[activeMomentIdx];
+    const list = activeLightboxMode === 'venue' ? WEDDING_VENUE.photos : MOMENTS;
+    const idx = activeLightboxMode === 'venue' ? activeVenueIdx : activeMomentIdx;
+    const m = list[idx];
     lightboxImg.src = m.src;
     lightboxImg.alt = m.caption;
     lightboxText.textContent = m.caption;
-    lightboxCounter.textContent = `${activeMomentIdx + 1} / ${MOMENTS.length}`;
+    lightboxCounter.textContent = `${idx + 1} / ${list.length}`;
   }
 
   /* =========================================================
@@ -2344,12 +2421,19 @@
     const venueCardHtml = `
       ${showWeddingVenue ? `
         <div class="modal-venue-card pop-item" style="--i:1">
-          <img src="${WEDDING_VENUE.photo}" alt="${WEDDING_VENUE.name}" />
+          <img id="modalWeddingVenueImg" src="${WEDDING_VENUE.photo}" alt="${WEDDING_VENUE.name}" />
           <div class="modal-venue-info">
             <div class="venue-pill-tag" style="margin-bottom:4px;">${WEDDING_VENUE.badge}</div>
             <div class="modal-venue-name">${WEDDING_VENUE.name}</div>
             <div class="modal-venue-addr">${WEDDING_VENUE.address}</div>
-            <a class="modal-action-btn" style="display:inline-block; width:auto; padding:6px 18px;" href="${WEDDING_VENUE.mapUrl}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+            <div class="modal-venue-thumbs">
+              ${WEDDING_VENUE.photos.map((p, i) => `
+                <button class="modal-venue-thumb ${i === 0 ? 'is-active' : ''}" type="button" data-modal-venue-idx="${i}" aria-label="${p.caption}">
+                  <img src="${p.src}" alt="${p.caption}" />
+                </button>
+              `).join('')}
+            </div>
+            <a class="modal-action-btn" style="display:inline-block; width:auto; padding:6px 18px; margin-top:8px;" href="${WEDDING_VENUE.mapUrl}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
           </div>
         </div>
       ` : ''}
@@ -2419,6 +2503,17 @@
       btn.addEventListener('click', () => {
         const targetEv = EVENTS.find(item => item.id === btn.dataset.modalSave);
         if (targetEv) downloadIcs(targetEv);
+      });
+    });
+
+    const modalVenueImg = document.getElementById('modalWeddingVenueImg');
+    modalBody.querySelectorAll('[data-modal-venue-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.modalVenueIdx);
+        if (modalVenueImg && WEDDING_VENUE.photos[idx]) {
+          modalVenueImg.src = WEDDING_VENUE.photos[idx].src;
+        }
+        modalBody.querySelectorAll('[data-modal-venue-idx]').forEach(b => b.classList.toggle('is-active', b === btn));
       });
     });
   }
@@ -2498,8 +2593,14 @@
   }
 
   lightboxClose.addEventListener('click', closeLightbox);
-  lightboxPrev.addEventListener('click', () => setActiveMoment(activeMomentIdx - 1));
-  lightboxNext.addEventListener('click', () => setActiveMoment(activeMomentIdx + 1));
+  lightboxPrev.addEventListener('click', () => {
+    if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx - 1);
+    else setActiveMoment(activeMomentIdx - 1);
+  });
+  lightboxNext.addEventListener('click', () => {
+    if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx + 1);
+    else setActiveMoment(activeMomentIdx + 1);
+  });
   photoLightbox.addEventListener('click', (e) => {
     if (e.target === photoLightbox) closeLightbox();
   });
@@ -2584,8 +2685,14 @@
     }
     if (!photoLightbox.hidden) {
       if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft') setActiveMoment(activeMomentIdx - 1);
-      else if (e.key === 'ArrowRight') setActiveMoment(activeMomentIdx + 1);
+      else if (e.key === 'ArrowLeft') {
+        if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx - 1);
+        else setActiveMoment(activeMomentIdx - 1);
+      }
+      else if (e.key === 'ArrowRight') {
+        if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx + 1);
+        else setActiveMoment(activeMomentIdx + 1);
+      }
       return;
     }
     if (!detailsModal.hidden) {
