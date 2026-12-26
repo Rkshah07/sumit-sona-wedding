@@ -124,8 +124,9 @@
       accent: '#9c4221',
       bgTint: '#fff6d9',
       borderColor: '#c97b36',
-      art: null,
-      clip: 'assets/clip_baraat.mp4',
+      art: 'assets/event_baraat.jpg',
+      clip: null,
+      heroImg: 'assets/baraat_characters_hd.png',
       clipBg: '#fff6d9',
       clipWide: true,
       clipCompact: true,
@@ -758,6 +759,7 @@
       const sheetIdx = EVENT_START_IDX + i;
       const isSideRub = ev.actionType === 'rub';
       const hasClip = Boolean(ev.clip);
+      const hasHeroImg = Boolean(ev.heroImg);
       const initialProg = rubProgress[ev.id] || 0;
       const isDone = initialProg >= 100;
 
@@ -773,7 +775,16 @@
             preload="metadata"
           ></video>
         </div>
-      ` : '';
+      ` : (hasHeroImg ? `
+        <div class="clip-stage is-hero-hd">
+          <img
+            class="event-hero-hd"
+            src="${ev.heroImg}?v=41"
+            alt="${ev.title} dancing celebration"
+            decoding="async"
+          />
+        </div>
+      ` : '');
 
       const midHtml = isSideRub ? `
         <div class="event-mid is-side-action">
@@ -793,7 +804,7 @@
           </div>
         </div>
       ` : `
-        <div class="event-mid ${hasClip ? '' : 'is-static-art'}">
+        <div class="event-mid ${(hasClip || hasHeroImg) ? '' : 'is-static-art'}">
           ${ev.baratBadge ? `<div class="barat-note">${ev.baratBadge}</div>` : ''}
           ${clipHtml}
           <div class="action-wrap">
@@ -806,7 +817,7 @@
       `;
 
       const bgHtml = ev.art
-        ? `<img class="sheet-art" decoding="async" src="${ev.art}" alt="${ev.title} border frame" />${hasClip ? '<div class="clip-backdrop-patch"></div>' : ''}`
+        ? `<img class="sheet-art" decoding="async" src="${ev.art}?v=41" alt="${ev.title} border frame" />${hasClip ? '<div class="clip-backdrop-patch"></div>' : ''}`
         : `<div class="baraat-frame"></div>`;
 
       sheetsStage.appendChild(createSheet(sheetIdx, `

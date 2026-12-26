@@ -1141,8 +1141,45 @@ html, body {
   border-radius: 10px;
 }
 
-.clip-stage.is-compact .event-clip {
-  max-height: 100%;
+.clip-stage.is-hero-hd {
+  width: 86%;
+  max-width: 316px;
+  max-height: 248px;
+  background: transparent;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.clip-stage.is-hero-hd::after {
+  display: none;
+}
+
+.event-hero-hd {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 8px 14px rgba(138, 75, 33, 0.14));
+  animation: baraatIdleDance 1.8s cubic-bezier(0.32, 0.08, 0.25, 1) infinite;
+}
+
+@keyframes baraatIdleDance {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  25% { transform: translate3d(-1.5px, -4px, 0) scale(1.018) rotate(-0.65deg); }
+  50% { transform: translate3d(0, 0, 0) scale(1.004) rotate(0deg); }
+  75% { transform: translate3d(1.5px, -4px, 0) scale(1.018) rotate(0.65deg); }
+}
+
+.sheet.anim-dhol .event-hero-hd {
+  animation: dholBeatDance 0.68s cubic-bezier(0.32, 0.08, 0.25, 1) infinite;
+}
+
+.sheet.anim-dhol .clip-stage.is-hero-hd {
+  animation: none;
 }
 
 /* Ultra-subtle 4px outer feather ONLY (zero haze, zero sidebars, zero crop over hair/turbans/feet!) */
