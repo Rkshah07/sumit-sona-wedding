@@ -44,7 +44,7 @@
       actionHint: 'Tap for auspicious blessings',
       fxType: 'dhanbati',
       calDay: 15,
-      autoMs: 4200,
+      autoMs: 7200,
       icsStart: '20270115T053000Z',
       icsEnd: '20270115T083000Z',
       descriptionEn: 'The auspicious opening ceremony of the wedding festivities — seeking blessings of Lord Ganesha, elders, and prosperity for Sumit & Sona.',
@@ -75,7 +75,7 @@
       actionDoneText: '100% · golden glow!',
       fxType: 'haldi',
       calDay: 17,
-      autoMs: 4600,
+      autoMs: 7600,
       icsStart: '20270117T133000Z',
       icsEnd: '20270117T163000Z',
       descriptionEn: 'Join us under the marigold mandwa as family and friends shower Sumit with golden turmeric, laughter, and traditional songs.',
@@ -106,7 +106,7 @@
       actionDoneText: '100% · rich henna!',
       fxType: 'mehndi',
       calDay: 18,
-      autoMs: 6500,
+      autoMs: 9500,
       icsStart: '20270118T133000Z',
       icsEnd: '20270118T163000Z',
       descriptionEn: 'An intimate family evening of fragrant henna, ghritdhari rituals, folk music, and joyous celebration ahead of the wedding day.',
@@ -139,7 +139,7 @@
       baratBadge: 'Safe vehicle departure · 7:00 AM to Milano Hotel, Dhanbad',
       fxType: 'dhanbati',
       calDay: 19,
-      autoMs: 7000,
+      autoMs: 10000,
       icsStart: '20270119T013000Z',
       icsEnd: '20270119T073000Z',
       descriptionEn: 'The Baraat departs joyfully from our residence in Bairiya via safe vehicles at 7:00 AM sharp for Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad.',
@@ -169,7 +169,7 @@
       actionHint: 'Watch the varmala moment',
       fxType: 'wedding',
       calDay: 19,
-      autoMs: 7500,
+      autoMs: 10500,
       icsStart: '20270119T133000Z',
       icsEnd: '20270119T180000Z',
       descriptionEn: 'Two families unite as Sumit Prakash & Sona Gupta exchange garlands and take sacred Phera vows at Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010.',
@@ -199,7 +199,7 @@
       actionHint: 'Their story, brought to life',
       fxType: 'reception',
       calDay: 21,
-      autoMs: 6000,
+      autoMs: 9000,
       icsStart: '20270121T143000Z',
       icsEnd: '20270121T180000Z',
       descriptionEn: 'Join us for dinner, laughter, and blessings as we celebrate the newlyweds Sumit & Sona at our Reception (Pritibhoj) in Bairiya, Daltonganj.',
@@ -551,9 +551,6 @@
     if (!SoundEngine.playing) SoundEngine.start();
 
     scheduleNextAutoTurn();
-    if (currentPage === 0) {
-      setTimeout(() => { if (autoPlayActive) goToPage(1, false); }, 1100);
-    }
   }
 
   function stopAutoPlay() {
@@ -571,22 +568,22 @@
     document.querySelectorAll('.autoplay-progress').forEach(b => b.remove());
     if (!autoPlayActive) return;
 
-    let delay = 3600;
-    if (currentPage === 0) delay = 2200;
-    else if (currentPage === 1) delay = 3200;
-    else if (currentPage === SCRATCH_PAGE_IDX) delay = 4800;
-    else if (currentPage === BLESSING_PAGE_IDX) delay = 4200;
-    else if (currentPage === PHERAS_PAGE_IDX) delay = 6800;
-    else if (currentPage === INVITE_PAGE_IDX) delay = 5200;
-    else if (currentPage === VENUE_PAGE_IDX) delay = 4600;
-    else if (currentPage === RECEPTION_VENUE_PAGE_IDX) delay = 4600;
-    else if (currentPage === MOMENTS_PAGE_IDX) delay = 6500;
-    else if (currentPage === RSVP_PAGE_IDX) delay = 5200;
-    else if (currentPage === THANKYOU_PAGE_IDX) delay = 5500;
+    let delay = 7600;
+    if (currentPage === 0) delay = 7000;
+    else if (currentPage === 1) delay = 9000;
+    else if (currentPage === SCRATCH_PAGE_IDX) delay = 7800;
+    else if (currentPage === BLESSING_PAGE_IDX) delay = 7200;
+    else if (currentPage === PHERAS_PAGE_IDX) delay = 9800;
+    else if (currentPage === INVITE_PAGE_IDX) delay = 8200;
+    else if (currentPage === VENUE_PAGE_IDX) delay = 7600;
+    else if (currentPage === RECEPTION_VENUE_PAGE_IDX) delay = 7600;
+    else if (currentPage === MOMENTS_PAGE_IDX) delay = 9500;
+    else if (currentPage === RSVP_PAGE_IDX) delay = 8200;
+    else if (currentPage === THANKYOU_PAGE_IDX) delay = 8500;
     else if (currentPage >= EVENT_START_IDX && currentPage < EVENT_START_IDX + EVENTS.length) {
-      delay = EVENTS[currentPage - EVENT_START_IDX].autoMs || 4800;
+      delay = EVENTS[currentPage - EVENT_START_IDX].autoMs || 7800;
     } else {
-      delay = 4600;
+      delay = 7600;
     }
 
     const bar = document.createElement('div');
