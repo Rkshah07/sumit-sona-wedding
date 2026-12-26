@@ -65,7 +65,7 @@
       accent: '#2c4166',
       bgTint: '#f1f4fa',
       borderColor: '#48608a',
-      art: 'assets/event_mocktail.jpg?v=59',
+      art: 'assets/event_mocktail.jpg',
       clip: null,
       clipBg: '#f1f4fa',
       actionType: 'memory',
@@ -911,7 +911,7 @@
         : `<div class="baraat-frame"></div>`;
 
       sheetsStage.appendChild(createSheet(sheetIdx, `
-        <div class="sheet-face sheet-front" style="background:${ev.bgTint}; border-color:${ev.borderColor}; --event-accent:${ev.accent}; --clip-bg:${ev.clipBg};">
+        <div class="sheet-face sheet-front is-${ev.id}" style="background:${ev.bgTint}; border-color:${ev.borderColor}; --event-accent:${ev.accent}; --clip-bg:${ev.clipBg};">
           ${bgHtml}
           <div class="sheet-aura"></div>
           <div class="sheet-cast-shadow"></div>

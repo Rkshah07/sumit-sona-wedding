@@ -3326,6 +3326,43 @@ html, body {
   background: #e9c474;
 }
 
+.sheet-front.is-mocktail .sheet-content::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(16, 26, 48, 0.78) 0%, rgba(16, 26, 48, 0.42) 68%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sheet-front.is-mocktail .event-header {
+  position: relative;
+  z-index: 2;
+}
+
+.sheet-front.is-mocktail .event-eyebrow {
+  color: #f6dc9b;
+  text-shadow: 0 1px 6px rgba(8, 12, 24, 0.72);
+}
+
+.sheet-front.is-mocktail .event-monogram {
+  color: #24385c;
+  text-shadow: none;
+}
+
+.sheet-front.is-mocktail .event-title {
+  color: #fffaf0;
+  text-shadow: 0 2px 12px rgba(8, 14, 28, 0.85);
+}
+
+.sheet-front.is-mocktail .event-subtitle {
+  color: #f3e6c8;
+  text-shadow: 0 1px 8px rgba(8, 14, 28, 0.85);
+}
+
 /* --- GRAND FINALE "WILL YOU COME?" RSVP PAGE (matches uploaded video in current theme) --- */
 .rsvp-sheet-content {
   position: relative;
