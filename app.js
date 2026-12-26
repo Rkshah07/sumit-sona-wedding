@@ -2027,12 +2027,12 @@
           <img class="event-crest-mini" src="assets/couple_logo.png?v=47" alt="Sumit &amp; Sona crest" decoding="async" />
           <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
         </div>
-        <h2 class="rsvp-cover-title">Will you come?</h2>
+        <h2 class="rsvp-cover-title">Will you join us?</h2>
         <p class="rsvp-cover-blessing">Your presence is truly important to us. We kindly request you to grace the occasion and shower your blessings upon the bride and groom.</p>
         <div class="rsvp-cover-box">
           <div class="rsvp-cover-box-inner">
             <p class="rsvp-cover-deadline">Kindly reply by 10 January 2027</p>
-            <button class="rsvp-cover-cta" type="button" id="openRsvpBtn">Reply to the invitation</button>
+            <button class="rsvp-cover-cta" type="button" id="openRsvpBtn">Confirm Your Presence</button>
             <button class="rsvp-cover-contact-btn" type="button" id="openContactBtn">Contact details</button>
           </div>
         </div>
