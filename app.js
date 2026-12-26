@@ -401,14 +401,38 @@
   }
 
   /* =========================================================
-     WEDDING MUSIC ENGINE ("Saajanji Ghar Aaye")
+     WEDDING MUSIC ENGINE ("Saajanji Ghar Aaye" — 15s → end loop)
      ========================================================= */
   const TRACK_LABEL = 'Saajanji Ghar Aaye';
+  const MUSIC_START_SEC = 15;
 
   const SoundEngine = (() => {
     let ctx = null;
     let wantPlay = false;
     let isPlaying = false;
+
+    function seekToStartIfNeeded() {
+      if (!primaryMusic) return;
+      try {
+        if (primaryMusic.readyState >= 1 && primaryMusic.currentTime < MUSIC_START_SEC) {
+          primaryMusic.currentTime = MUSIC_START_SEC;
+        }
+      } catch {}
+    }
+
+    if (primaryMusic) {
+      primaryMusic.addEventListener('loadedmetadata', () => {
+        seekToStartIfNeeded();
+      });
+      primaryMusic.addEventListener('ended', () => {
+        try { primaryMusic.currentTime = MUSIC_START_SEC; } catch {}
+        if (wantPlay) {
+          primaryMusic.play().then(() => updateUi(true)).catch(() => updateUi(false));
+        } else {
+          updateUi(false);
+        }
+      });
+    }
 
     function updateUi(playing) {
       isPlaying = playing;
@@ -436,10 +460,13 @@
         return;
       }
       primaryMusic.volume = 0.72;
+      seekToStartIfNeeded();
       const p = primaryMusic.play();
       updateUi(true);
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          seekToStartIfNeeded();
+        }).catch(() => {
           updateUi(false);
           showToast(`Tap ♪ button to play ${TRACK_LABEL}`);
         });
