@@ -1057,17 +1057,19 @@ html, body {
 }
 
 .venue-sheet-content {
-  gap: 6px;
+  gap: 5px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .venue-gallery-card {
   width: 100%;
   flex: 1 1 0%;
-  min-height: 155px;
-  max-height: 222px;
+  min-height: 175px;
+  max-height: 268px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .venue-gallery-frame {
@@ -1078,8 +1080,8 @@ html, body {
   border-radius: 14px;
   overflow: hidden;
   border: 1.5px solid rgba(178, 86, 115, 0.28);
-  background: #23171b;
-  box-shadow: 0 8px 20px rgba(72, 18, 38, 0.14);
+  background: radial-gradient(circle at center, #2a1720 0%, #10080c 100%);
+  box-shadow: 0 8px 20px rgba(72, 18, 38, 0.16);
   cursor: pointer;
 }
 
@@ -1088,31 +1090,49 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
   opacity: 0;
-  transition: opacity 0.42s ease;
+  transition: opacity 0.4s ease;
 }
 
 .venue-gallery-img.is-active {
   opacity: 1;
 }
 
-.venue-gallery-caption {
+.venue-nav-btn {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 244, 0.42);
+  background: rgba(24, 10, 16, 0.58);
+  color: #fffaf4;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+}
+
+.venue-nav-btn.is-prev { left: 6px; }
+.venue-nav-btn.is-next { right: 6px; }
+
+.venue-gallery-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(34, 14, 22, 0.68);
-  color: #fffaf4;
+  gap: 8px;
+  padding: 1px 4px;
+  color: #5f424e;
   font-size: 9.5px;
   font-weight: 500;
-  z-index: 2;
+  flex-shrink: 0;
 }
 
 .venue-thumbs-row {
@@ -1125,7 +1145,7 @@ html, body {
 .venue-thumb-btn {
   appearance: none;
   padding: 0;
-  height: 36px;
+  height: 34px;
   border-radius: 8px;
   overflow: hidden;
   border: 1.5px solid transparent;
@@ -1145,14 +1165,43 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
   display: block;
+}
+
+.modal-venue-stage {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  background: radial-gradient(circle at center, #2a1720 0%, #10080c 100%);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.modal-venue-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
+.modal-venue-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: #6b4c57;
+  font-weight: 500;
+  margin-bottom: 5px;
 }
 
 .modal-venue-thumbs {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 5px;
-  margin-top: 7px;
+  margin-top: 6px;
 }
 
 .modal-venue-thumb {
@@ -2809,7 +2858,7 @@ html, body {
 
 /* --- DEDICATED WEDDING / PHERA VENUE PAGE (Milano Hotel & Banquet) --- */
 .venue-sheet-content {
-  padding: 18px 16px 14px;
+  padding: 10px 14px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
