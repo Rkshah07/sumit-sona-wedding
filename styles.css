@@ -2890,14 +2890,16 @@ html, body {
   overflow: hidden;
   border: 2px solid rgba(184, 138, 68, 0.35);
   box-shadow: 0 12px 28px rgba(72, 18, 38, 0.16);
-  background: #1a1216;
+  background: radial-gradient(circle at center, #2a1720 0%, #10080c 100%);
   position: relative;
+  cursor: pointer;
 }
 
 .venue-photo-card img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
   display: block;
 }
 

@@ -32,6 +32,7 @@
       venueShort: 'Bairiya, Daltonganj,\nJharkhand',
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
+      mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
       accent: '#8a4b21',
       bgTint: '#fdf6ee',
       borderColor: '#b97b4c',
@@ -60,6 +61,7 @@
       venueShort: 'Bairiya, Daltonganj,\nJharkhand',
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
+      mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
       accent: '#9a6400',
       bgTint: '#fffbcd',
       borderColor: '#cf9b2e',
@@ -90,6 +92,7 @@
       venueShort: 'Bairiya, Daltonganj,\nJharkhand',
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
+      mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
       accent: '#1b5d42',
       bgTint: '#ecfdea',
       borderColor: '#2f8462',
@@ -183,6 +186,7 @@
       venueShort: 'Opposite Bazar Samiti,\nBairiya, Daltonganj',
       venueFull: 'Opposite Bazar Samiti, Bairiya, Daltonganj, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
+      mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
       accent: '#5d273f',
       bgTint: '#fff3de',
       borderColor: '#9c4c6b',
@@ -240,8 +244,8 @@
     badge: 'RECEPTION / PRITIBHOJ · THU 21 JAN · 8:00 PM',
     name: 'Bairiya, Daltonganj',
     address: 'Opposite Bazar Samiti, Bairiya, Daltonganj, Jharkhand',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bazar%20Samiti%20Bairiya%20Daltonganj%20Jharkhand',
-    photo: 'assets/venue_reception.jpg',
+    mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
+    photo: 'assets/venue_reception.jpg?v=50',
   };
 
   const MOMENTS = [
@@ -1000,8 +1004,8 @@
             <span class="event-monogram">S<span class="event-monogram-amp">&amp;</span>S</span>
           </div>
           <span class="venue-pill-tag">${RECEPTION_VENUE.badge}</span>
-          <div class="venue-photo-card">
-            <img src="${RECEPTION_VENUE.photo}" alt="${RECEPTION_VENUE.name}" style="object-position:center 40%;" />
+          <div class="venue-photo-card" id="receptionPhotoCard" role="button" tabindex="0" aria-label="Open Reception venue photo full screen">
+            <img src="${RECEPTION_VENUE.photo}" alt="${RECEPTION_VENUE.name}" />
           </div>
           <div>
             <h2 class="venue-name-display">${RECEPTION_VENUE.name}</h2>
@@ -1633,6 +1637,15 @@
         }
         vxStart = null;
         openVenueLightbox(activeVenueIdx);
+      });
+    }
+
+    const receptionPhotoCard = document.getElementById('receptionPhotoCard');
+    if (receptionPhotoCard) {
+      receptionPhotoCard.addEventListener('pointerdown', (e) => e.stopPropagation());
+      receptionPhotoCard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openReceptionLightbox();
       });
     }
 
@@ -2273,18 +2286,30 @@
     photoLightbox.hidden = false;
   }
 
+  function openReceptionLightbox() {
+    activeLightboxMode = 'reception';
+    renderLightbox();
+    photoLightbox.hidden = false;
+  }
+
   function closeLightbox() {
     photoLightbox.hidden = true;
   }
 
   function renderLightbox() {
-    const list = activeLightboxMode === 'venue' ? WEDDING_VENUE.photos : MOMENTS;
-    const idx = activeLightboxMode === 'venue' ? activeVenueIdx : activeMomentIdx;
+    const list = activeLightboxMode === 'reception'
+      ? [{ src: RECEPTION_VENUE.photo, caption: `${RECEPTION_VENUE.name} · Reception Venue` }]
+      : (activeLightboxMode === 'venue' ? WEDDING_VENUE.photos : MOMENTS);
+    const idx = activeLightboxMode === 'reception'
+      ? 0
+      : (activeLightboxMode === 'venue' ? activeVenueIdx : activeMomentIdx);
     const m = list[idx];
     lightboxImg.src = m.src;
     lightboxImg.alt = m.caption;
     lightboxText.textContent = m.caption;
     lightboxCounter.textContent = `${idx + 1} / ${list.length}`;
+    if (lightboxPrev) lightboxPrev.style.display = list.length > 1 ? '' : 'none';
+    if (lightboxNext) lightboxNext.style.display = list.length > 1 ? '' : 'none';
   }
 
   /* =========================================================
@@ -2491,7 +2516,9 @@
       ` : ''}
       ${showReceptionVenue ? `
         <div class="modal-venue-card pop-item" style="--i:1">
-          <img src="${RECEPTION_VENUE.photo}" alt="${RECEPTION_VENUE.name}" style="object-position:center 40%;" />
+          <div class="modal-venue-stage" id="modalReceptionStage" role="button" tabindex="0" aria-label="Open Reception venue photo full screen">
+            <img class="modal-venue-main-img" src="${RECEPTION_VENUE.photo}" alt="${RECEPTION_VENUE.name}" />
+          </div>
           <div class="modal-venue-info">
             <div class="venue-pill-tag" style="margin-bottom:4px;">${RECEPTION_VENUE.badge}</div>
             <div class="modal-venue-name">${RECEPTION_VENUE.name}</div>
@@ -2584,6 +2611,8 @@
     if (mNext) mNext.addEventListener('click', (e) => { e.stopPropagation(); setModalVenuePhoto(modalVenueIdx + 1); });
     const mStage = document.getElementById('modalVenueStage');
     if (mStage) mStage.addEventListener('click', () => openVenueLightbox(modalVenueIdx));
+    const mRecStage = document.getElementById('modalReceptionStage');
+    if (mRecStage) mRecStage.addEventListener('click', () => openReceptionLightbox());
   }
 
   let toastTimer = null;
@@ -2662,10 +2691,12 @@
 
   lightboxClose.addEventListener('click', closeLightbox);
   lightboxPrev.addEventListener('click', () => {
+    if (activeLightboxMode === 'reception') return;
     if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx - 1);
     else setActiveMoment(activeMomentIdx - 1);
   });
   lightboxNext.addEventListener('click', () => {
+    if (activeLightboxMode === 'reception') return;
     if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx + 1);
     else setActiveMoment(activeMomentIdx + 1);
   });
@@ -2754,10 +2785,12 @@
     if (!photoLightbox.hidden) {
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft') {
+        if (activeLightboxMode === 'reception') return;
         if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx - 1);
         else setActiveMoment(activeMomentIdx - 1);
       }
       else if (e.key === 'ArrowRight') {
+        if (activeLightboxMode === 'reception') return;
         if (activeLightboxMode === 'venue') setActiveVenuePhoto(activeVenueIdx + 1);
         else setActiveMoment(activeMomentIdx + 1);
       }
