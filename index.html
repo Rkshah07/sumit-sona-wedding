@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=54" />
+  <link rel="stylesheet" href="styles.css?v=55" />
 </head>
 <body>
   <div class="ambient-backdrop" aria-hidden="true">
@@ -43,10 +43,6 @@
 
   <!-- Primary Wedding Soundtrack ("Saajanji Ghar Aaye" — plays on Open our calendar!) -->
   <audio id="primaryMusic" src="assets/wedding_primary.m4a?v=44" loop preload="metadata"></audio>
-  <!-- Official YouTube IFrame Player Host ("Chaudhary" — Amit Trivedi & Mame Khan, Coke Studio @ MTV) -->
-  <div class="yt-audio-host" id="ytMusicHost" aria-hidden="true"></div>
-  <!-- Local Acoustic Fallback (used only if YouTube unavailable when Track 2 selected) -->
-  <audio id="bgMusic" src="assets/music.m4a" loop preload="none"></audio>
 
   <main class="stage" id="stage">
     <div class="calendar-shell" id="calendarShell">
@@ -157,15 +153,7 @@
             <span class="music-track-icon" aria-hidden="true">♪</span>
             <span class="music-track-meta">
               <strong>Saajanji Ghar Aaye</strong>
-              <small>Primary · Wedding Classic</small>
-            </span>
-            <span class="music-track-dot" aria-hidden="true"></span>
-          </button>
-          <button class="music-track-btn" type="button" data-track="chaudhary">
-            <span class="music-track-icon" aria-hidden="true">♪</span>
-            <span class="music-track-meta">
-              <strong>Chaudhary (Hook)</strong>
-              <small>Coke Studio · 6:00–6:45</small>
+              <small>Wedding Soundtrack</small>
             </span>
             <span class="music-track-dot" aria-hidden="true"></span>
           </button>
@@ -174,9 +162,9 @@
           class="music-fab"
           id="musicFab"
           type="button"
-          aria-label="Music controls and switch song"
+          aria-label="Music controls"
           aria-expanded="false"
-          title="Wedding music — tap to switch song"
+          title="Wedding music — Saajanji Ghar Aaye"
         >
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 18V5l12-2v13"></path>
@@ -308,6 +296,6 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=54"></script>
+  <script src="app.js?v=55"></script>
 </body>
 </html>
