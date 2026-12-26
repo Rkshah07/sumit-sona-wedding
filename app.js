@@ -762,7 +762,7 @@
 
   function buildPageDots() {
     pageDots.innerHTML = '';
-    const labels = ['Cover', 'Couple', 'Scratch the Date', 'Invitation & Schedule', ...EVENTS.map(e => e.title), 'Wedding Venue', 'Reception Venue', 'Our Moments', 'January 2027', 'RSVP', 'Thank You & Contact'];
+    const labels = ['Cover', 'Couple', 'Scratch the Date', 'Sumit weds Sona', 'Seven Promises', 'Invitation & Schedule', ...EVENTS.map(e => e.title), 'Wedding Venue', 'Reception Venue', 'Our Moments', 'January 2027', 'RSVP', 'Thank You & Contact'];
     labels.forEach((label, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
