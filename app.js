@@ -55,22 +55,24 @@
       eyebrow: 'LET’S CELEBRATE',
       title: 'Mocktail Party',
       titleHi: 'मॉकटेल पार्टी',
-      subtitle: 'Twilight lights, mocktails & evening cheer',
+      subtitle: '',
       dateLabel: '16 January 2027',
       dayLabel: '7:00 PM onwards · Saturday',
       venueShort: 'Bairiya, Daltonganj,\nJharkhand',
       venueFull: 'Bazar Samiti, Bairiya, Daltonganj, Palamu, Jharkhand',
       mapQuery: 'Bazar Samiti Bairiya Daltonganj Jharkhand',
       mapUrl: 'https://maps.app.goo.gl/JuQ6HhUMjqKPvVFH8',
-      accent: '#2c4166',
-      bgTint: '#f1f4fa',
-      borderColor: '#48608a',
+      accent: '#233044',
+      bgTint: '#f1f1f3',
+      borderColor: '#b55d72',
       art: 'assets/event_mocktail.jpg',
-      clip: null,
-      clipBg: '#f1f4fa',
+      clip: 'assets/clip_mocktail.mp4',
+      skipBackdropPatch: true,
+      clipBg: '#f1f1f3',
+      clipWide: true,
       actionType: 'memory',
-      actionLabel: 'Cheers together',
-      actionHint: 'Tap for sparkling celebration',
+      actionLabel: 'Play this memory',
+      actionHint: 'Their story, brought to life',
       fxType: 'mocktail',
       calDay: 16,
       autoMs: 8000,
@@ -858,7 +860,7 @@
           <video
             class="event-clip"
             data-video-page="${sheetIdx}"
-            src="${ev.clip}?v=42"
+            src="${ev.clip}?v=62"
             muted
             loop
             playsinline
@@ -907,7 +909,7 @@
       `;
 
       const bgHtml = ev.art
-        ? `<img class="sheet-art" decoding="async" src="${ev.art}?v=41" alt="${ev.title} border frame" />${(hasClip && !ev.skipBackdropPatch) ? '<div class="clip-backdrop-patch"></div>' : ''}`
+        ? `<img class="sheet-art" decoding="async" src="${ev.art}?v=62" alt="${ev.title} border frame" />${(hasClip && !ev.skipBackdropPatch) ? '<div class="clip-backdrop-patch"></div>' : ''}`
         : `<div class="baraat-frame"></div>`;
 
       sheetsStage.appendChild(createSheet(sheetIdx, `
@@ -1448,7 +1450,7 @@
   function spawnParticles(type, count = 14, originX = null, originY = null) {
     const palettes = {
       dhanbati: ['#f6b93b', '#e58e26', '#f8c291', '#fff3c4'],
-      mocktail: ['#f9e29c', '#ff9eb5', '#93c5fd', '#fff7e6', '#d4af37'],
+      mocktail: ['#e8b454', '#f7d996', '#b55d72', '#233044', '#fff5de'],
       haldi: ['#ffd32a', '#ffb142', '#ff9f1a', '#ffeaa7'],
       mehndi: ['#26a674', '#168058', '#d4af37', '#7bed9f'],
       wedding: ['#ff7b9c', '#f8a5c2', '#ffd1dc', '#ffb142', '#ffffff'],

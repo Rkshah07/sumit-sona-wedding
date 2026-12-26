@@ -3326,41 +3326,59 @@ html, body {
   background: #e9c474;
 }
 
-.sheet-front.is-mocktail .sheet-content::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 36%;
-  background: linear-gradient(180deg, rgba(16, 26, 48, 0.78) 0%, rgba(16, 26, 48, 0.42) 68%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 .sheet-front.is-mocktail .event-header {
   position: relative;
   z-index: 2;
+  padding-top: 2px;
 }
 
 .sheet-front.is-mocktail .event-eyebrow {
-  color: #f6dc9b;
-  text-shadow: 0 1px 6px rgba(8, 12, 24, 0.72);
+  color: #465063;
+  text-shadow: none;
 }
 
 .sheet-front.is-mocktail .event-monogram {
-  color: #24385c;
+  color: #233044;
   text-shadow: none;
 }
 
 .sheet-front.is-mocktail .event-title {
-  color: #fffaf0;
-  text-shadow: 0 2px 12px rgba(8, 14, 28, 0.85);
+  color: #233044;
+  text-shadow: none;
+  font-size: clamp(32px, 8.2vw, 39px);
+  letter-spacing: -0.025em;
+  line-height: 0.98;
 }
 
 .sheet-front.is-mocktail .event-subtitle {
-  color: #f3e6c8;
-  text-shadow: 0 1px 8px rgba(8, 14, 28, 0.85);
+  display: none;
+}
+
+.sheet-front.is-mocktail .memory-action-btn,
+.sheet-front.is-mocktail .action-pill {
+  background: rgba(246, 244, 240, 0.92);
+  color: #233044;
+  border: 1px solid rgba(35, 48, 68, 0.24);
+  box-shadow: 0 6px 16px rgba(35, 48, 68, 0.08);
+}
+
+.sheet-front.is-mocktail .event-action-hint {
+  color: #4d5564;
+  text-shadow: 0 0 8px rgba(246, 244, 240, 0.95);
+}
+
+.sheet-front.is-mocktail .meta-pill,
+.sheet-front.is-mocktail .meta-card {
+  background: rgba(241, 241, 243, 0.94);
+  border-color: rgba(181, 93, 114, 0.18);
+  box-shadow: 0 0 12px 6px rgba(241, 241, 243, 0.85);
+}
+
+.sheet-front.is-mocktail .event-clip {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* --- GRAND FINALE "WILL YOU COME?" RSVP PAGE (matches uploaded video in current theme) --- */
