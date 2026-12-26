@@ -1135,10 +1135,19 @@ html, body {
 }
 
 .clip-stage.is-compact {
-  width: 100%;
-  max-width: 364px;
-  max-height: 248px;
-  border-radius: 10px;
+  width: 82%;
+  max-width: 286px;
+  max-height: 214px;
+  background: transparent;
+  border-radius: 14px;
+}
+
+.clip-stage.is-compact::after {
+  box-shadow:
+    inset 0 8px 10px -4px #fff6d9,
+    inset 0 -8px 10px -4px #fff6d9,
+    inset 12px 0 12px -4px #fff6d9,
+    inset -12px 0 12px -4px #fff6d9;
 }
 
 .clip-stage.is-hero-hd {

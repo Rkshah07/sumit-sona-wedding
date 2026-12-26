@@ -125,8 +125,8 @@
       bgTint: '#fff6d9',
       borderColor: '#c97b36',
       art: 'assets/event_baraat.jpg',
-      clip: null,
-      heroImg: 'assets/baraat_characters_hd.png',
+      clip: 'assets/clip_baraat.mp4',
+      skipBackdropPatch: true,
       clipBg: '#fff6d9',
       clipWide: true,
       clipCompact: true,
@@ -768,7 +768,7 @@
           <video
             class="event-clip"
             data-video-page="${sheetIdx}"
-            src="${ev.clip}?v=40"
+            src="${ev.clip}?v=42"
             muted
             loop
             playsinline
@@ -817,7 +817,7 @@
       `;
 
       const bgHtml = ev.art
-        ? `<img class="sheet-art" decoding="async" src="${ev.art}?v=41" alt="${ev.title} border frame" />${hasClip ? '<div class="clip-backdrop-patch"></div>' : ''}`
+        ? `<img class="sheet-art" decoding="async" src="${ev.art}?v=41" alt="${ev.title} border frame" />${(hasClip && !ev.skipBackdropPatch) ? '<div class="clip-backdrop-patch"></div>' : ''}`
         : `<div class="baraat-frame"></div>`;
 
       sheetsStage.appendChild(createSheet(sheetIdx, `
