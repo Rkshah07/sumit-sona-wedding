@@ -3083,4 +3083,23 @@
   renderSheets();
   updateCountdowns();
   setInterval(updateCountdowns, 1000);
+
+  // Direct deep-link to RSVP form (e.g. from E-PDF "Confirm Your Presence" button: #rsvp or ?rsvp=1)
+  function handleRsvpDeepLink() {
+    const hash = (window.location.hash || '').toLowerCase();
+    const params = new URLSearchParams(window.location.search || '');
+    const openDirect =
+      hash === '#rsvp' ||
+      hash === '#rsvp-form' ||
+      params.get('rsvp') === '1' ||
+      params.get('rsvp') === 'true' ||
+      params.get('page') === 'rsvp';
+    if (!openDirect) return;
+    if (autoPlayActive) stopAutoPlay();
+    currentPage = RSVP_PAGE_IDX;
+    applyPageState(false, -1);
+    openRsvpModal(Boolean(getSavedRsvp()));
+  }
+  handleRsvpDeepLink();
+  window.addEventListener('hashchange', handleRsvpDeepLink);
 })();
